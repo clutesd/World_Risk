@@ -33,10 +33,10 @@ pip install -r collector/requirements.txt
 export AISSTREAM_KEY=...            # optional; free key from aisstream.io
 export OPENSKY_CLIENT_ID=...        # optional; only used if adsb.lol fails
 export OPENSKY_CLIENT_SECRET=...
-python3 collector/collector.py --state traffic_state.json --out out/
+python3 collector/collector.py --state out/traffic_state.json --out out/
 ```
 
-It writes `traffic.json`, `traffic_flags.json`, `traffic_boxes.json`, the shipping-flow files and an updated `traffic_state.json` into `out/`. Run it hourly; usual levels take about a day to form. `--mock N` runs it on synthetic data for testing.
+It writes `traffic.json`, `traffic_flags.json`, `traffic_boxes.json`, the shipping-flow files and an updated `traffic_state.json` into `out/`. Reuse the output state path on every run. A missing file starts a new history. Invalid or unreadable state stops collection so the history can be recovered. The dashboard marks hourly feeds stale after 90 minutes, allowing 30 minutes for collection and publishing. Run it hourly; usual levels take about a day to form. `--mock N` runs it on synthetic data for testing.
 
 Keys are read from environment variables only. Never commit them.
 

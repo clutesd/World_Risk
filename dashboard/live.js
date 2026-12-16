@@ -10,17 +10,34 @@ const sevTxt=s=>s>=3?'Strong':s>=2?'Notable':'Watch';
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 const POS_FEEDS=new Set(['ais','digitraffic','opensky']);
 
+const stale = at => !Number.isFinite(Date.parse(at)) || Date.now()-Date.parse(at)>90*60000;
+const lastSuccess = r => r.last_success || (r.status==='ok' ? r.at : null);
+const current = r => r.status==='ok' && !stale(r.at);
+dash.draw('trafficage',e=>{
+ const boxes = dash.data('traffic_boxes');
+ const feeds = boxes.status==='ok' ? boxes.data.filter(r=>r.kind==='feed' && POS_FEEDS.has(r.box)) : [];
+ const at = feeds.map(lastSuccess).filter(t=>Number.isFinite(Date.parse(t))).sort().pop();
+ const label = !at ? 'Traffic freshness unknown' : stale(at) ? 'Stale traffic' :
+   feeds.some(current) ? 'Traffic updated' : 'Traffic offline';
+ e.textContent = label + (at ? ' · Last successful position collection ' + utc(at) : '');
+ e.style.color = feeds.some(current) && !stale(at) ? '' : 'var(--color-warn)';
+});
+clearInterval(window.WR.feedTimer);
+window.WR.feedTimer = setInterval(()=>{
+ for (const name of ['trafficage','livestat','feedrows']) dash.draw(name);
+},60000);
 dash.draw('livestat',e=>{const d=dash.data('traffic_boxes');if(d.status!=='ok'){e.textContent=d.status==='error'?'Live data failed to load.':'—';return}
  const f=d.data.filter(r=>r.kind==='feed'),fl=dash.data('traffic_flags');
- const okN=f.filter(r=>r.status==='ok').length;
+ const okN=f.filter(current).length;
+ const overdue=f.filter(r=>r.status==='ok' && !current(r)).length;
  if(!f.length||f.every(r=>r.status==='waiting')){e.textContent='Not connected yet: the hourly collection starts once the data sources are allowed.';return}
  const act=fl.status==='ok'?fl.data.filter(r=>r.status==='active').length:0;
- e.textContent=`${okN} of ${f.length} feeds working · ${act} active flag${act===1?'':'s'}`});
+ e.textContent=`${okN} of ${f.length} feeds current${overdue?' · '+overdue+' stale':''} · ${fl.status==='ok'?act+' active flag'+(act===1?'':'s')+' at collection':'flags unavailable'}`});
 
 dash.draw('feedrows',e=>{const d=dash.data('traffic_boxes');e.replaceChildren();if(d.status!=='ok')return;
- for(const r of d.data.filter(r=>r.kind==='feed')){const s=el('span','wr-feed '+(r.status==='ok'?'ok':r.status==='waiting'?'wait':'bad'));
+ for(const r of d.data.filter(r=>r.kind==='feed')){const s=el('span','wr-feed '+(current(r)?'ok':r.status==='waiting'?'wait':'bad'));
   const txt=r.status!=='ok'?r.extra:(r.box==='ais'?`${r.now} ships seen · ${r.extra}`:r.box==='opensky'?`${r.now} aircraft seen · ${r.extra}`:r.extra);
-  s.append(el('i'),el('b',null,r.name+': '),document.createTextNode(txt));e.append(s)}});
+  s.append(el('i'),el('b',null,r.name+': '),document.createTextNode((r.status==='ok' && stale(r.at)?'Stale · ':'')+txt+' · Last success '+(Number.isFinite(Date.parse(lastSuccess(r)))?utc(lastSuccess(r)):'unknown')));e.append(s)}});
 
 dash.draw('flagtable',tb=>{const d=dash.data('traffic_flags');tb.replaceChildren();
  if(d.status==='error'){const td=tb.insertRow().insertCell();td.colSpan=5;td.textContent='The flags failed to load.';return}if(d.status!=='ok')return;
@@ -218,7 +235,7 @@ function draw(c,sc,cm,data,C,rgba,t,W,H,marks,lb,st){if(st&&st.cam)CAM.d=st.cam.
   if(R.on&&!posAt(sc,L,T))continue;nShip++;if(r.watch)nList++}
  const by=lb+86,bx=12;
  if(R.on)badge(c,C,rgba,bx,by,[52,104,200],['REPLAY',`${d3.utcFormat('%-d %b, %H:%M UTC')(new Date(R.t*1000))} · ${nShip} ship${nShip===1?'':'s'}${nDark?` · ${nDark} silent`:''}`],t);
- else if(nShip||nAir||nDark){const at=data.liveAt?d3.utcFormat('%H:%M UTC')(new Date(data.liveAt)):'';badge(c,C,rgba,bx,by,C.ok||[90,170,110],['LIVE',[nShip&&`${nShip} ship${nShip===1?'':'s'}`,nAir&&`${nAir} aircraft`,nDark&&`${nDark} AIS-silent`,nList&&`${nList} on sanctions lists`,at&&'collected '+at].filter(Boolean).join(' · ')],t)}
+ else if(nShip||nAir||nDark){const at=data.liveAt?d3.utcFormat('%H:%M UTC')(new Date(data.liveAt)):'';badge(c,C,rgba,bx,by,stale(data.liveAt)?[210,130,40]:C.ok||[90,170,110],[stale(data.liveAt)?'STALE':'LIVE',[nShip&&`${nShip} ship${nShip===1?'':'s'}`,nAir&&`${nAir} aircraft`,nDark&&`${nDark} AIS-silent`,nList&&`${nList} on sanctions lists`,at&&'collected '+at].filter(Boolean).join(' · ')],t)}
  else badge(c,C,rgba,bx,by,null,['ILLUSTRATED',sc.movers&&sc.movers.length?'moving ships and aircraft show reported patterns, not live positions':'no live positions in this area'],t);
  c.restore()}
 const FOL={L:null,d:.3},CAM={d:1.4};const vs=()=>Math.max(.22,Math.min(1,CAM.d/1.4));

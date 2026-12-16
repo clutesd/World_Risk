@@ -128,6 +128,7 @@
  <h1>World risk today</h1>
  <p class="wr-take" data-draw="take">—</p>
  <p class="wr-asof">Evidence as of <b data-draw="asof" data-source="hotspots" data-field="as_of" data-row="0">—</b>, updated each morning from Persian and English reporting. Covers geopolitics and conflict, plus cyber and AI. Forecasts look 3 and 12 months ahead.</p>
+ <p class="wr-note" data-draw="trafficage" data-source="traffic_boxes"></p>
 </header>
 
 <section class="wr-kpis" id="kpis">
@@ -245,8 +246,11 @@
   <tbody data-draw="fctable" data-source="forecasts market_gap"></tbody></table></div>
   <div class="wr-card" id="accuracy" style="margin-top:var(--cds-gap-md)" data-embeddable>
   <h3>Track record</h3>
-  <p class="wr-note" style="margin-bottom:var(--cds-gap-sm)">Each forecast is scored against the first probability logged for it, so later revisions can't improve its score. A question resolves Yes as soon as its event happens, and No when its window closes without it. Brier score: 0 is perfect, 0.25 is a coin flip.</p>
-  <div class="wr-tw"><table class="wr-table" data-source="scoring" data-row-key="horizon"><thead><tr><th data-field="horizon">Horizon</th><th data-field="closes">Window closes</th><th data-field="open">Still open</th><th data-field="yes">Resolved Yes</th><th data-field="no">Resolved No</th><th data-field="brier">Brier score</th></tr></thead><tbody data-draw="scoretable" data-source="scoring"></tbody></table></div>
+  <p class="wr-note" style="margin-bottom:var(--cds-gap-sm)">Only forecasts with a valid original log entry are scored. Expand the audit below to see each original probability and log date. A question resolves Yes as soon as its event happens, and No when its window closes without it. Brier score: 0 is perfect, 0.25 is a coin flip.</p>
+  <div class="wr-tw"><table class="wr-table" data-source="scoring" data-row-key="horizon"><thead><tr><th data-field="horizon">Horizon</th><th data-field="closes">Next open deadline</th><th data-field="open">Still open</th><th data-field="yes">Resolved Yes</th><th data-field="no">Resolved No</th><th data-field="unscored">Unscored</th><th data-field="brier">Brier score</th></tr></thead><tbody data-draw="scoretable" data-source="scoring"></tbody></table></div>
+  <details><summary>Forecast score audit</summary><div class="wr-tw"><table class="wr-table">
+   <thead><tr><th>Question</th><th>Horizon</th><th>First logged</th><th>Original</th><th>Outcome</th><th>Brier score</th></tr></thead>
+   <tbody data-draw="scoreaudit" data-source="score_entries"></tbody></table></div></details>
   <p class="wr-note" style="margin-top:var(--cds-gap-sm)">Next scoring date: <b data-draw="nextclose" data-source="scoring_next" data-field="date" data-row="0">—</b>, in <b data-draw="daysleft" data-source="scoring_next" data-field="days" data-row="0">—</b> days. Forecasts have been logged on <span data-draw="accdays" data-source="accuracy" data-field="logged_days" data-row="0">—</span> days so far.</p>
  </div>
 </section>
@@ -295,24 +299,61 @@ dash.calc('level_counts',{inputs:['hotspots'],title:'Hotspots by level',descript
 dash.calc('risk_index',{inputs:['hotspots'],title:'Weighted risk index',description:'0 to 100. Each hotspot level (Guarded 1 to Severe 4) is moved a third of a level up if worsening or down if easing, then weighted by global impact (1 to 3).',
  fn:(hotspots)=>{if(!hotspots.length)return null;const ts={Worsening:1/3,Steady:0,Easing:-1/3};let n=0,d=0;for(const h of hotspots){const w=+h.weight||1;n+=w*(Math.min(4,Math.max(1,+h.score+(ts[h.trend]||0)))-1);d+=w*3}return Math.round(100*n/d)}});
 dash.calc('expected_events',{inputs:['forecasts'],title:'Expected high-impact events',description:'Sum of the probabilities of unresolved harmful events rated 4 or 5 for impact. A sum of probabilities is the expected number of events, even when the events are linked.',
- fn:(forecasts)=>{const r=forecasts.filter(f=>f.kind==='risk'&&+f.impact>=4&&f.outcome==null);return[{next3:Math.round(d3.sum(r,f=>+f.p3)/10)/10,next12:Math.round(d3.sum(r,f=>+f.p12)/10)/10,questions:r.length}]}});
+ fn:(forecasts)=>{const r=forecasts.filter(f=>f.kind==='risk'&&+f.impact>=4&&f.outcome==null);return[{next3:Math.round(d3.sum(forecasts.filter(f=>f.kind==='risk'&&+f.impact>=4&&f.outcome_3m==null),f=>+f.p3)/10)/10,next12:Math.round(d3.sum(r,f=>+f.p12)/10)/10,questions:r.length}]}});
 dash.calc('evidence_quality',{inputs:['hotspots','indicators'],title:'Evidence quality by hotspot',description:'0 to 100: 60% average source grade (A 1, B 0.75, C 0.45, D 0.15), 25% share corroborated, 15% coverage (four readings or more), then cut 10% if the newest reading is over 14 days older than the assessment and 25% if over 45 days.',
  fn:(hotspots,indicators)=>{const gp={A:1,B:0.75,C:0.45,D:0.15};return hotspots.map(h=>{const rs=indicators.filter(r=>r.hotspot===h.id);if(!rs.length)return{id:h.id,quality:0,newest:null,age_days:null,readings:0};const newest=rs.map(r=>r.date).sort().pop();const age=Math.round((new Date(h.as_of+'T00:00:00Z')-new Date(newest+'T00:00:00Z'))/864e5);const base=0.6*d3.mean(rs,r=>gp[r.grade]??0.15)+0.25*d3.mean(rs,r=>r.corroborated?1:0)+0.15*Math.min(1,rs.length/4);const f=age<=14?1:age<=45?0.9:0.75;return{id:h.id,quality:Math.round(100*base*f),newest,age_days:age,readings:rs.length}})}});
 dash.calc('evidence_overall',{inputs:['evidence_quality'],title:'Overall evidence quality',description:'Average evidence quality across hotspots, and how many rest on evidence more than 45 days old.',
  fn:(evidence_quality)=>evidence_quality.length?[{quality:Math.round(d3.mean(evidence_quality,r=>r.quality)),stale:evidence_quality.filter(r=>r.age_days==null||r.age_days>45).length}]:[]});
 dash.calc('market_gap',{inputs:['forecasts'],title:'Our forecast minus the market',description:'Our probability minus the prediction-market price, in percentage points, only where a market matches the same horizon.',
  fn:(forecasts)=>forecasts.map(f=>({id:f.id,gap3:f.market_p3==null?null:Math.round((f.p3-f.market_p3)*10)/10,gap12:f.market_p12==null?null:Math.round((f.p12-f.market_p12)*10)/10}))});
-dash.calc('scoring',{inputs:['forecasts','forecast_log'],title:'Forecast scoring by horizon',description:'For each horizon: when its window closes, how many questions are open or resolved, and the Brier score of resolved ones, using the first probability logged for each question (0 is perfect, 0.25 is a coin flip).',
- fn:(forecasts,forecast_log)=>{const first=id=>forecast_log.filter(r=>r.id===id).sort((a,b)=>a.date.localeCompare(b.date))[0];
-  return[['3 months','p3','outcome_3m','closes_3m'],['12 months','p12','outcome','closes_12m']].map(([horizon,p,o,c])=>{const res=forecasts.filter(f=>f[o]===0||f[o]===1);
-   return{horizon,closes:d3.max(forecasts,f=>f[c])||null,open:forecasts.length-res.length,yes:res.filter(f=>f[o]===1).length,no:res.filter(f=>f[o]===0).length,
-    brier:res.length?Math.round(1000*d3.mean(res,f=>{const q=(first(f.id)||f)[p]/100;return(q-f[o])**2}))/1000:null}})}});
-dash.calc('scoring_next',{inputs:['scoring'],title:'Next scoring date',description:'The earliest window close that still has open questions, and the whole days left until it, counted from today.',
- fn:(scoring)=>{const n=scoring.filter(r=>r.open>0&&r.closes).sort((a,b)=>a.closes.localeCompare(b.closes))[0];if(!n)return[];return[{date:n.closes,days:Math.max(0,Math.ceil((new Date(n.closes+'T23:59:59Z')-Date.now())/864e5))}]}});
-dash.calc('accuracy',{inputs:['scoring','forecast_log'],title:'Forecast accuracy',description:'Forecasts scored so far across both horizons, their Brier score, and the number of days forecasts have been logged.',
- fn:(scoring,forecast_log)=>{const n=d3.sum(scoring,r=>r.yes+r.no),b=scoring.filter(r=>r.brier!=null);return[{resolved:n,brier:n?Math.round(1000*d3.sum(b,r=>r.brier*(r.yes+r.no))/n)/1000:null,logged_days:new Set(forecast_log.map(r=>r.date)).size}]}});
+const horizons = [
+  ['3 months', 'p3', 'outcome_3m', 'closes_3m'],
+  ['12 months', 'p12', 'outcome', 'closes_12m']
+];
+dash.calc('score_entries', {inputs:['forecasts','forecast_log'], title:'Forecast score audit',
+ description:'First logged estimates and outcomes for each horizon.',
+ fn:(forecasts, log)=>{
+  const originals = new Map();
+  for (const row of log) {
+    const first = originals.get(row.id);
+    if (!first || String(row.date || '') < String(first.date || '')) originals.set(row.id, row);
+  }
+  return forecasts.flatMap(f => horizons.map(([horizon, field, result, deadline])=>{
+    const first = originals.get(f.id);
+    const raw = first?.[field];
+    const value = typeof raw === 'string' && raw.trim() ? Number(raw) : raw;
+    const valid = Number.isFinite(Date.parse(first?.date)) && Number.isFinite(value) && value >= 0 && value <= 100;
+    const outcome = [0,1].includes(f[result]) ? f[result] : null;
+    return {id:f.id, question:f.question, horizon, closes:f[deadline], outcome,
+      logged:first?.date || null, original:valid ? value : null,
+      brier:valid && outcome !== null ? (value/100 - outcome)**2 : null};
+  }));
+ }});
+dash.calc('scoring', {inputs:['score_entries'], title:'Forecast scoring by horizon',
+ description:'Resolved outcomes, unscored questions and the earliest outstanding deadline.',
+ fn:entries=>horizons.map(([horizon])=>{
+   const rows = entries.filter(r=>r.horizon===horizon);
+   const open = rows.filter(r=>r.outcome===null);
+   const scored = rows.filter(r=>r.brier!==null);
+   return {horizon, closes:open.map(r=>r.closes).filter(Boolean).sort()[0] || null,
+     open:open.length, yes:rows.filter(r=>r.outcome===1).length, no:rows.filter(r=>r.outcome===0).length,
+     scored:scored.length, unscored:rows.length-open.length-scored.length,
+     brier:scored.length ? d3.mean(scored,r=>r.brier) : null};
+ })});
+dash.calc('scoring_next',{inputs:['scoring'],title:'Next scoring date',description:'Earliest deadline among open questions.',
+ fn:scoring=>{
+   const date = scoring.map(r=>r.closes).filter(Boolean).sort()[0];
+   return date ? [{date, days:Math.max(0,Math.ceil((Date.parse(date+'T23:59:59Z')-Date.now())/864e5))}] : [];
+ }});
+dash.calc('accuracy',{inputs:['scoring','forecast_log'],title:'Forecast accuracy',description:'Brier score across all scored outcomes.',
+ fn:(rows,log)=>{
+   const scored = d3.sum(rows,r=>r.scored);
+   return [{resolved:d3.sum(rows,r=>r.yes+r.no), scored,
+     brier:scored ? Math.round(1000*d3.sum(rows,r=>r.brier*r.scored)/scored)/1000 : null,
+     logged_days:new Set(log.map(r=>r.date)).size}];
+ }});
 dash.calc('top_risk',{inputs:['forecasts'],title:'Most likely harmful event, next 3 months',description:'The harmful event with the highest 3-month probability.',
- fn:(forecasts)=>{const r=forecasts.filter(f=>f.kind==='risk').sort((a,b)=>b.p3-a.p3)[0];return r?[{question:r.question,p3:r.p3}]:[]}});
+ fn:(forecasts)=>{const r=forecasts.filter(f=>f.kind==='risk'&&f.outcome_3m==null).sort((a,b)=>b.p3-a.p3)[0];return r?[{question:r.question,p3:r.p3}]:[]}});
 </script>
 
 <script>
@@ -441,14 +482,26 @@ dash.draw('evtable',tb=>{const d=dash.data('indicators');tb.replaceChildren();
 </script>
 
 <script>
+dash.draw('scoreaudit',tb=>{
+  tb.replaceChildren();
+  const entries = dash.data('score_entries');
+  if (entries.status !== 'ok') return;
+  for (const r of entries.data) {
+    const tr = tb.insertRow();
+    const outcome = r.outcome === null ? 'Open' : r.outcome ? 'Yes' : 'No';
+    const score = r.outcome === null ? '—' : r.brier === null ? 'Unscored' : r.brier.toFixed(3);
+    for (const value of [r.question,r.horizon,r.logged || 'Missing',r.original === null ? '—' : r.original+'%',outcome,score])
+      tr.insertCell().textContent = value;
+  }
+});
 dash.draw('scoretable',tb=>{const d=dash.data('scoring');tb.replaceChildren();
- if(d.status==='error'){const td=tb.insertRow().insertCell();td.colSpan=6;td.textContent='The scoring failed to load.';return}if(d.status!=='ok')return;
+ if(d.status==='error'){const td=tb.insertRow().insertCell();td.colSpan=7;td.textContent='The scoring failed to load.';return}if(d.status!=='ok')return;
  const f=d3.utcFormat('%-d %b %Y');
  for(const r of d.data){const tr=tb.insertRow();tr.dataset.key=r.horizon;
   const a=tr.insertCell();a.className='nw';const b=document.createElement('b');b.textContent=r.horizon;a.append(b);
   const c=tr.insertCell();c.className='nw';c.textContent=r.closes?f(new Date(r.closes+'T00:00:00Z')):'—';
-  for(const k of ['open','yes','no']){const x=tr.insertCell();x.className='n';x.textContent=r[k]}
-  const br=tr.insertCell();br.className='n';if(r.brier==null){br.textContent='Not yet';br.style.color='var(--color-fg-muted)'}else br.textContent=r.brier.toFixed(3)}});
+  for(const k of ['open','yes','no','unscored']){const x=tr.insertCell();x.className='n';x.textContent=r[k]}
+  const br=tr.insertCell();br.className='n';if(r.brier==null){br.textContent=r.unscored?'Unscored':'Not yet';br.style.color='var(--color-fg-muted)'}else br.textContent=r.brier.toFixed(3)}});
 dash.onData(()=>{const d=dash.data('traffic_boxes');if(d.status!=='ok')return;
  const f=d.data.filter(r=>r.kind==='feed'&&(r.box==='ais'||r.box==='digitraffic'||r.box==='opensky')),off=f.length>0&&f.every(r=>r.status!=='ok');
  for(const e of document.querySelectorAll('#live-tracking'))e.hidden=off;
