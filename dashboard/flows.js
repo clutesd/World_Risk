@@ -4,22 +4,25 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const row0=id=>{const d=dash.data(id);return d.status==='ok'&&d.data[0]?d.data[0]:null};
 const fD=s=>s?d3.utcFormat('%-d %b')(new Date(s.length<=10?s+'T00:00:00Z':s)):'—';
 const fT=s=>s?d3.utcFormat('%-d %b, %H:%M UTC')(new Date(s)):'—';
+const numeric = v => (typeof v==='number' || (typeof v==='string' && v.trim()!=='')) && Number.isFinite(Number(v));
+const price = v => numeric(v) ? '$'+Number(v).toFixed(2) : '—';
+const ageDays = date => Math.floor(Date.now()/86400000)-Math.floor(Date.parse(date)/86400000);
 const pctCol=p=>p==null?'var(--color-fg-muted)':p<25?'var(--color-bad)':p<70?'var(--color-warn)':'var(--color-ok)';
 const kpi=(name,get)=>dash.draw(name,e=>{const r=row0('hormuz_status');e.replaceChildren();if(!r){e.textContent=dash.data('hormuz_status').status==='error'?'Failed to load':'—';return}get(e,r);e.closest('.dash-skeleton')&&e.closest('.dash-skeleton').classList.remove('dash-skeleton')});
-kpi('fl_tr',(e,r)=>{const b=el('span',null,r.transits);b.style.color=pctCol(r.throughput_pct);e.append(b,el('small',null,` a day · ${r.throughput_pct}% of the ${r.precrisis} before the crisis`))});
-kpi('fl_trn',(e,r)=>{e.textContent=`IMF PortWatch count for ${fD(r.transits_date)} (${r.tankers} tanker${r.tankers===1?'':'s'}, ${r.cargo} cargo). Seven-day average ${(+r.ma7).toFixed(1)}. Published weekly, so the newest day is ${r.transits_age_days} days old.`});
-kpi('fl_hold',(e,r)=>{e.append(el('span',null,d3.format(',')(r.holding)),el('small',null,' ships holding position'))});
-kpi('fl_holdn',(e,r)=>{e.textContent=`AIS-visible vessels in the Gulf watch area not moving, ${fT(r.as_of)}. ${r.first_fix||0} newly heard; ${r.stale_fix||0} with a fix over an hour old.${r.holding_coverage_thin?' Receiver coverage is thin, so counts read low.':''}`});
-kpi('fl_br',(e,r)=>{e.append(el('span',null,'$'+(+r.brent).toFixed(2)),el('small',null,r.brent_change_pct==null?'':` ${r.brent_change_pct>0?'+':''}${r.brent_change_pct}% last session`))});
-kpi('fl_brn',(e,r)=>{e.textContent=`Brent front-month futures; WTI $${(+r.wti).toFixed(2)}. Open-market rial: ${d3.format(',')(Math.round(r.rial_per_usd/10))} toman to the dollar.`});
+kpi('fl_tr',(e,r)=>{if(!numeric(r.transits)){e.textContent='Unavailable';return}const b=el('span',null,r.transits);b.style.color=pctCol(r.throughput_pct);e.append(b,el('small',null,` a day · ${r.throughput_pct}% of the ${r.precrisis} before the crisis`))});
+kpi('fl_trn',(e,r)=>{e.textContent=`IMF PortWatch count for ${fD(r.transits_date)} (${r.tankers} tanker${r.tankers===1?'':'s'}, ${r.cargo} cargo). Seven-day average ${numeric(r.ma7)?Number(r.ma7).toFixed(1):'—'}. Published weekly, so the newest day is ${Number.isFinite(ageDays(r.transits_date))?ageDays(r.transits_date):'—'} days old.`});
+kpi('fl_hold',(e,r)=>{if(!numeric(r.holding)){e.textContent='Unavailable';return}e.append(el('span',null,d3.format(',')(r.holding)),el('small',null,' ships holding position'))});
+kpi('fl_holdn',(e,r)=>{e.textContent=`AIS-visible vessels in the Gulf watch area not moving, ${fT(r.as_of)}. ${r.first_fix??'—'} newly heard; ${r.stale_fix??'—'} with a fix over an hour old.${r.holding_coverage_thin?' Receiver coverage is thin, so counts read low.':''}`});
+kpi('fl_br',(e,r)=>{e.append(el('span',null,price(r.brent)),el('small',null,r.brent_change_pct==null?'':` ${r.brent_change_pct>0?'+':''}${r.brent_change_pct}% last session`))});
+kpi('fl_brn',(e,r)=>{e.textContent=`Brent front-month futures; WTI ${price(r.wti)}. Open-market rial: ${numeric(r.rial_per_usd)?d3.format(',')(Math.round(r.rial_per_usd/10)):'—'} toman to the dollar.`});
 kpi('fl_ix',(e,r)=>{e.append(el('span',null,r.crisis_pressure),el('small',null,' / 100 crisis pressure'))});
 kpi('fl_ixn',(e,r)=>{e.textContent=`straits.live Hormuz Index (${r.crisis_band}); its escalation forecast reads ${r.escalation}/100 (${r.escalation_band}). A third-party composite, shown for comparison.`});
 
 dash.draw('fl_chart',e=>{const t=dash.data('hormuz_transits'),o=dash.data('oil_daily');e.replaceChildren();
  if(t.status==='error'){e.textContent='Transit history failed to load.';return}if(t.status!=='ok'||!t.data.length){e.textContent='—';return}
- const rows=t.data.map(r=>({...r,d:new Date(r.date+'T00:00:00Z')}));const ma=(k,i)=>d3.mean(rows.slice(Math.max(0,i-6),i+1),r=>r[k]);
+ const rows=t.data.map(r=>({...r,d:new Date(r.date+'T00:00:00Z')})).sort((a,b)=>a.d-b.d);const ma=(k,i)=>d3.mean(rows.slice(Math.max(0,i-6),i+1),r=>r[k]);
  const sm=rows.map((r,i)=>({d:r.d,tanker:ma('tanker',i),cargo:ma('cargo',i),total:r.total}));
- const oil=o.status==='ok'?o.data.map(r=>({d:new Date(r.date+'T00:00:00Z'),v:+r.brent})).filter(r=>r.v):[];
+ const oil=o.status==='ok'?o.data.map(r=>({d:new Date(r.date+'T00:00:00Z'),v:+r.brent})).filter(r=>r.v).sort((a,b)=>a.d-b.d):[];
  const W=e.clientWidth,H1=230,H2=oil.length?96:0,gap=oil.length?18:0,M={t:16,r:44,b:24,l:36},H=M.t+H1+gap+H2+M.b;
  const svg=d3.select(e).append('svg').attr('height',H).attr('viewBox',`0 0 ${W} ${H}`);
  const x=d3.scaleUtc().domain(d3.extent(rows,r=>r.d)).range([M.l,W-M.r]);
@@ -27,7 +30,7 @@ dash.draw('fl_chart',e=>{const t=dash.data('hormuz_transits'),o=dash.data('oil_d
  svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1',M.l).attr('x2',W-M.r).attr('y1',v=>y(v)).attr('y2',v=>y(v)).style('stroke','var(--cds-chart-grid)');
  svg.append('g').selectAll('text').data(y.ticks(4)).join('text').attr('x',M.l-6).attr('y',v=>y(v)).attr('dy','0.35em').attr('text-anchor','end').text(v=>v);
  const crisis=new Date('2026-02-28T00:00:00Z');
- if(crisis>x.domain()[0]){svg.append('rect').attr('x',x(crisis)).attr('y',M.t).attr('width',W-M.r-x(crisis)).attr('height',H1).style('fill','var(--cds-chart-status-critical)').style('opacity',.06);
+ if(crisis>x.domain()[0] && crisis<=x.domain()[1]){svg.append('rect').attr('x',x(crisis)).attr('y',M.t).attr('width',W-M.r-x(crisis)).attr('height',H1).style('fill','var(--cds-chart-status-critical)').style('opacity',.06);
   svg.append('line').attr('x1',x(crisis)).attr('x2',x(crisis)).attr('y1',M.t).attr('y2',M.t+H1+gap+H2).style('stroke','var(--color-bad)').style('stroke-dasharray','3 3');
   svg.append('text').attr('x',x(crisis)+6).attr('y',M.t+12).style('fill','var(--color-bad)').text('28 Feb 2026: strait closed')}
  const st=d3.stack().keys(['tanker','cargo'])(sm);const ar=d3.area().x(d=>x(d.data.d)).y0(d=>y(d[0])).y1(d=>y(d[1])).curve(d3.curveMonotoneX);
@@ -55,7 +58,7 @@ dash.draw('fl_choke',tb=>{const d=dash.data('chokepoints');tb.replaceChildren();
   const n=tr.insertCell();n.className='n';n.textContent=r.now;
   const c=tr.insertCell();c.className='nw';const bar=el('div','wr-cbar');bar.style.width=W+'px';
   const f=el('i');f.style.width=Math.min(W,(r.pct_pre||0)/100/mx*W)+'px';f.style.background=pctCol(r.pct_pre);const m=el('span');m.style.left=(W/mx)+'px';m.title='Pre-crisis window median';bar.append(f,m);
-  c.append(bar,el('div','wr-note',`${r.pct_pre}% of ${r.precrisis} (Feb 2025–Feb 2026 median)`));
+  c.append(bar,el('div','wr-note',numeric(r.pct_pre) && numeric(r.precrisis) ? `${r.pct_pre}% of ${r.precrisis} (Feb 2025–Feb 2026 median)` : 'Baseline unavailable'));
   const u=tr.insertCell();u.className='wr-note';u.textContent=`Last 30 days: ${r.usual30} a day (${r.pct_30>=100?'+':''}${r.pct_30-100}%). ${r.delta_day>0?'+':''}${r.delta_day} on the day before.`}});
 
 dash.draw('fl_events',ul=>{const d=dash.data('ship_events');ul.replaceChildren();if(d.status!=='ok'){return}

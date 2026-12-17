@@ -74,3 +74,31 @@ test('traffic status distinguishes delayed updates from failed collection', () =
   assert.match(element.textContent, /Traffic offline/);
   assert.ok(element.textContent.includes(feed.last_success));
 });
+
+test('expired risks and missing values cannot create headline estimates', () => {
+  const {calculations} = dashboard();
+  const risk = {kind:'risk', impact:5, p3:85, p12:90, closes_3m:'2001-02-01'};
+  assert.equal(calculations.top_risk([risk]).length, 0);
+  assert.equal(calculations.expected_events([risk])[0].next3, 0);
+  assert.equal(calculations.expected_events([{...risk, p12:null}])[0].next12, null);
+  assert.equal(calculations.market_gap([{p3:null, market_p3:40}])[0].gap3, null);
+});
+
+test('post-resolution entries cannot be scored and string outcomes resolve', () => {
+  const {calculations} = dashboard();
+  const [entry] = calculations.score_entries(
+    [{id:1, outcome_3m:'0', resolved_3m_on:'2026-02-01'}],
+    [{id:1, date:'2026-02-02', p3:0}]);
+  assert.equal(entry.outcome, 0);
+  assert.equal(entry.brier, null);
+});
+
+test('only dated evidence available at assessment affects corroboration', () => {
+  const {calculations} = dashboard();
+  const [row] = calculations.evidence_quality([{id:'a',as_of:'2026-01-01'}], [
+    {hotspot:'a',date:'2026-01-01',grade:'A',corroborated:'false'},
+    {hotspot:'a',date:'2026-01-02',grade:'A',corroborated:true}
+  ]);
+  assert.equal(row.readings, 1);
+  assert.equal(row.quality, 64);
+});
