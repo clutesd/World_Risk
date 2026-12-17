@@ -290,9 +290,18 @@ def learn(kind,box,m):
 		keys=[f"{kind[0]}|{box}|{met}"]+([f"{kind[0]}|{box}|{met}|{NOW.hour//4}"]if kind==_D and(met==_Y or met.startswith(_j))else[])
 		for k in keys:e=BASE.get(k);a=1/(e[1]+1)if e and e[1]<6 else .15 if k.count('|')==3 else .08;BASE[k]=[v,1]if not e else[round(e[0]+a*(v-e[0]),2),min(e[1]+1,9999)]
 def main():
-	AI='opensky';AH='last_seen';AG='aircraft';AF='gov_ships';AE='cable_loiter';AD='not yet known';AC='ship_spoof';AB='unnamed';AA='ship_surge';A9='ship_drop';A8='loiter';A7='candidates';A6='No AISStream key set';A5='traffic_state.json';A4='failed';A3='feed';A2='cleared';A1='7500';A0='baseline forming';z='ais_dark';w='dark';u='id';q='gov';l='msgs';j='rule';h='cleared_at';Z='first_seen';Y='convergence';X='choke_drop';W='sts';V='gnss';U=', ';T='family';S='hotspot';R='confidence';Q='unchecked';P='extra';O='ratio';N='n_runs';M='kind';L='k';K='underway';J='detail';I='runs';H='active';G='Low';F='n';E='ok';D='box';C='Medium';B='status';A='ships';ap=argparse.ArgumentParser();ap.add_argument('--state',default=A5);ap.add_argument('--out',default='out');ap.add_argument('--mock',type=int,default=_A);ap.add_argument('--ais-seconds',type=int,default=int(os.environ.get('AIS_SECONDS',240)));a=ap.parse_args();os.makedirs(a.out,exist_ok=_L)
-	try:state=json.load(open(a.state))
-	except Exception:state={}
+	AI='opensky';AH='last_seen';AG='aircraft';AF='gov_ships';AE='cable_loiter';AD='not yet known';AC='ship_spoof';AB='unnamed';AA='ship_surge';A9='ship_drop';A8='loiter';A7='candidates';A6='No AISStream key set';A5='traffic_state.json';A4='failed';A3='feed';A2='cleared';A1='7500';A0='baseline forming';z='ais_dark';w='dark';u='id';q='gov';l='msgs';j='rule';h='cleared_at';Z='first_seen';Y='convergence';X='choke_drop';W='sts';V='gnss';U=', ';T='family';S='hotspot';R='confidence';Q='unchecked';P='extra';O='ratio';N='n_runs';M='kind';L='k';K='underway';J='detail';I='runs';H='active';G='Low';F='n';E='ok';D='box';C='Medium';B='status';A='ships';ap=argparse.ArgumentParser();ap.add_argument('--state',help='Previous state, defaults to traffic_state.json inside --out');ap.add_argument('--out',default='out');ap.add_argument('--mock',type=int,default=_A);ap.add_argument('--ais-seconds',type=int,default=int(os.environ.get('AIS_SECONDS',240)));a=ap.parse_args();os.makedirs(a.out,exist_ok=_L)
+	state_path = a.state or os.path.join(a.out, A5)
+	try:
+		with open(state_path, encoding='utf-8') as previous:
+			state = json.load(previous)
+		if not isinstance(state, dict):
+			raise ValueError('expected a JSON object')
+	except FileNotFoundError:
+		log('Starting new history, no state at', state_path)
+		state = {}
+	except (OSError, ValueError) as error:
+		ap.error(f'Cannot read state {state_path}: {error}')
 	BASE.update(state.get('base',{}));feeds=[];ref=Ref();ships,msgs,air,ais_err,air_err,auth,credits={},{},{},_A,_A,'',_A;dt_err,dt_n=_A,0
 	if a.mock is not _A:ships,msgs,air=mock_feeds(a.mock,ref);auth='mock';dt_n=sum(1 for v in ships.values()if v[_B]and inside(v[_B][-1][1],v[_B][-1][2],[59.2,22.,60.8,30.3]))
 	else:
@@ -459,6 +468,16 @@ def main():
 		hist=tracks.get(mm)or[];wh=watch_hit(watch,{_G:mm})
 		rows.append({L:'dark',u:mm,_F:c.get('name')or mm,_H:c['lat'],_J:c['lon'],'hdg':c.get('cog')or 0,'cog':c.get('cog')or 0,'spd':c.get('spd')or 0,'alt':_A,'cat':{'t':_N,'u':_l}.get(c.get('cat'),'other'),D:c['box'],_M:c.get('hot',''),'t':int(c.get('t')or 0),'fs':flag_state(mm),'src':'','watch':watch_label(wh)if wh else'','since':c['since'],'flag':'AIS off','checked':box_ok.get(c['box'],_E),_g:trk_text(hist,[])})
 	feeds_w={M:A3,_X:ISO,D:'watch',_F:'Sanctions list (OpenSanctions maritime)',_M:'',_I:(watch or{}).get('n',0),_Q:_A,N:state.get(F,0)+1,O:_A,P:(f"{(watch or{}).get('n',0)} listed vessels, list from {str((watch or{}).get('at',''))[:10]}"+(f" (refresh failed: {watch_err})"if watch_err else''))if watch else watch_err or'',B:E if watch else A4};boxes.insert(3,feeds_w);fo={'portwatch':0,'ais':1,'digitraffic':2,'watch':3,AI:4};boxes.sort(key=lambda r:fo.get(r[D],9)if r[M]==A3 else 10)
+	last_success = state.setdefault('last_success', {})
+	for feed in boxes:
+		if feed[M] != A3:
+			continue
+		source = feed[D]
+		if source == 'watch':
+			last_success[source] = (watch or {}).get('at') or last_success.get(source)
+		elif feed[B] == E:
+			last_success[source] = ISO
+		feed['last_success'] = last_success.get(source)
 	if air_err:
 		for b in AIR_BOXES:cur[_D][b[0]]={_V:_L}
 	for kind in(A,_D):
@@ -470,5 +489,15 @@ def main():
 	for f in frows:f.setdefault(h,_A);f.setdefault(J,'')
 	rows.sort(key=lambda r:(r[L],r[D]))
 	for(nm,data)in(('traffic',rows[:4500]),('traffic_flags',frows),('traffic_boxes',boxes)):json.dump({'rows':data},open(os.path.join(a.out,nm+'.json'),'w'),separators=(',',':'))
-	json.dump(state,open(os.path.join(a.out,A5),'w'),separators=(',',':'),ensure_ascii=_E);act=[f for f in frows if f[B]==H];print(json.dumps({_X:ISO,A:sum(1 for r in rows if r[L]=='ship'),'dark':sum(1 for r in rows if r[L]=='dark'),'listed':sum(1 for r in rows if r.get('watch')),AG:sum(1 for r in rows if r[L]==_D),'ais':ais_err or E,'digitraffic':dt_err or(E if dt_n else'no ships heard'),'sanctions_list':watch_err or E,AI:air_err or E,'shipping_flows':mar_err or E,'active_flags':len(act),'top':[f"[{f[_P]}] {f[_c]}"for f in act[:8]],I:state[F]}))
+	import tempfile
+	target = os.path.join(a.out, A5)
+	with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=a.out, delete=False) as pending:
+		try:
+			json.dump(state, pending, separators=(',', ':'), ensure_ascii=False)
+			pending.close()
+			os.replace(pending.name, target)
+		finally:
+			if os.path.exists(pending.name):
+				os.unlink(pending.name)
+	act=[f for f in frows if f[B]==H];print(json.dumps({_X:ISO,A:sum(1 for r in rows if r[L]=='ship'),'dark':sum(1 for r in rows if r[L]=='dark'),'listed':sum(1 for r in rows if r.get('watch')),AG:sum(1 for r in rows if r[L]==_D),'ais':ais_err or E,'digitraffic':dt_err or(E if dt_n else'no ships heard'),'sanctions_list':watch_err or E,AI:air_err or E,'shipping_flows':mar_err or E,'active_flags':len(act),'top':[f"[{f[_P]}] {f[_c]}"for f in act[:8]],I:state[F]}))
 if __name__=='__main__':main()

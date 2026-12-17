@@ -122,37 +122,114 @@
 .wr-rp-s{width:min(300px,36vw);accent-color:var(--color-fg)}
 .wr-rp-t{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--color-fg-muted);min-width:118px}
 .wr-map.wide .wr-rp{left:calc(50% - 166px)}
+
+/* Atlas palette and layout */
+.wr {
+  --color-bg:#f3f5f3; --color-panel:#fff; --color-fg:#102e39; --color-fg-muted:#506771;
+  --color-border-line:#d7e0df; --color-bad:#bc3933; --color-warn:#a15709; --color-ok:#007565;
+  --cds-chart-grid:#d3e1e0; --cds-chart-muted:#738994; --cds-chart-axis:#536a74;
+  --cds-surface-popover:white; --cds-border:#d7e0df; --cds-text-secondary:#506771;
+  --cds-gap-xs:6px; --cds-gap-sm:12px; --cds-gap-md:16px; --cds-gap-lg:22px; --cds-gap-xl:36px;
+  --cds-pad-lg:clamp(16px,1.6vw,24px); --cds-radius:14px; --cds-font-size-caption:14px;
+  --cds-font-size-body:16px; --cds-font-size-title:38px; --cds-font-size-heading:23px;
+  --cds-font-weight-medium:600; --font-anthropic-sans:Inter,"Segoe UI",Arial,sans-serif;
+  --font-anthropic-serif:Georgia,serif;
+  color-scheme:light; background:var(--color-bg); padding:clamp(12px,2.4vw,40px);
+  line-height:1.48; font-variant-numeric:tabular-nums; container-type:inline-size;
+}
+
+.wr {--cds-gap-lg:16px;--cds-gap-xl:26px;--cds-chart-status-critical:#ca3d32;
+  --cds-pad-lg:16px;--cds-font-size-title:34px;--cds-radius:12px;--cds-chart-muted:#667f96;
+  --color-bg:#f2f6f8;--color-bad:#bb303e;--color-warn:#a55106;--color-ok:#007565;
+  padding:clamp(12px,2vw,28px);background:linear-gradient(#e5eff2, #f2f6f8 580px)}
+.wr #top {background:linear-gradient(112deg,#0b263e,#104456 73%,#11565e);color:#fff;
+  border-radius:14px;position:relative;padding:20px 24px;overflow:hidden;isolation:isolate}
+.wr #top::before {content:"";position:absolute;inset:0 0 0 65%;z-index:-1;opacity:.33;
+  background:repeating-radial-gradient(ellipse at 100% 130%,transparent 0 16px,#64c6bc 17px,transparent 18px);
+  mask-image:linear-gradient(90deg,transparent,black)}
+.wr #top h1 {font:normal clamp(30px,3vw,43px)/1.08 Georgia,serif;letter-spacing:-.035em;color:white;margin:0 0 8px}
+.wr #top .wr-take {max-width:98ch;color:#f2faff;line-height:1.45}
+.wr #top .wr-asof {color:#bcd5df}
+.wr #top .wr-note {--color-warn:#ffcc83;color:#87ead3;margin-top:4px;font-weight:600}
+.wr .wr-kpis {gap:12px}
+.wr #kpis {grid-template-columns:repeat(5,minmax(0,1fr))}
+.wr .wr-card {box-shadow:0 3px 10px #16334808}
+.wr .wr-kpis .wr-card {--tone:#036d71;border-top:3px solid var(--tone);
+  background:linear-gradient(162deg,color-mix(in srgb,var(--tone) 6%,white),white 68%)}
+.wr #kpis #kpi-severe,.wr #live #fl-kpi-ix {--tone:#b32a40}
+.wr #kpis #kpi-top,.wr #live #fl-kpi-brent {--tone:#914a06}
+.wr #kpis #kpi-expected {--tone:#4c50a2}
+.wr #kpis #kpi-quality {--tone:#10714e}
+.wr .wr-kpis h3 {font-size:14px;line-height:1.32;color:#233e51;min-height:2.65em}
+.wr .wr-kpis :is(.wr-big,.wr-mid) {font:650 32px/1.25 var(--font-anthropic-sans);
+  color:var(--tone);letter-spacing:-.035em;margin-bottom:6px}
+.wr .wr-big small {font-weight:500;letter-spacing:0}
+.wr .wr-note,.wr .wr-lede {line-height:1.45}
+.wr h2 {font-size:23px;letter-spacing:-.03em;color:#12354b}
+.wr .wr-lede {max-width:105ch}
+.wr .wr-table th {background:#e3edf1;color:#234756}
+.wr .wr-table :is(th,td) {padding:11px 10px}
+.wr .wr-table tbody tr:hover {background:#e5f6f1}
+.wr .wr-table[data-source=scoring] th:nth-child(n+3){text-align:right}
+.wr .wr-pill.Guarded {color:#366154;background:#e1f3eb}
+.wr .wr-pill.Elevated {color:#804307;background:#fff1d7}
+.wr .wr-btn.pri,.wr .wr-tabs button.on {background:#076962;color:#fff;border-color:#076962}
+.wr :is(.wr-btn,.wr-tabs button):hover {box-shadow:0 0 0 3px #149c8926}
+.wr :focus-visible {outline:3px solid #146fe0;outline-offset:3px}
+.wr .wr-stage {background:linear-gradient(150deg,#e4f2f6,#c6e2ed)}
+.wr .wr-map .land {fill:#fbfaf1;stroke:#a5bec1;stroke-width:.65}
+.wr .wr-map .lbl {stroke:#f9fcfd}
+.wr summary {cursor:pointer;font-weight:600;color:#006c67;padding:6px 0}
+.wr .wr-feeds {gap:8px}
+.wr .wr-feed {padding:6px 10px;background:white;border:1px solid var(--color-border-line);border-radius:7px}
+.wr .wr-key {gap:16px}
+.wr .wr-chart text {font-variant-numeric:tabular-nums}
+@container (max-width:1000px) {
+  .wr #kpis {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wr #kpi-top {grid-column:span 2}
+}
+@container (max-width:650px) {
+  .wr #kpis {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wr #top {padding:16px}
+  .wr .wr-kpis .wr-card {padding:12px}
+  .wr .wr-kpis :is(.wr-big,.wr-mid) {font-size:26px}
+}
+@container (max-width:345px) {
+  .wr #kpis {grid-template-columns:1fr}
+  .wr #kpi-top {grid-column:auto}
+}
 </style>
 <div class="wr">
 <header id="top">
  <h1>World risk today</h1>
  <p class="wr-take" data-draw="take">—</p>
- <p class="wr-asof">Evidence as of <b data-draw="asof" data-source="hotspots" data-field="as_of" data-row="0">—</b>, updated each morning from Persian and English reporting. Covers geopolitics and conflict, plus cyber and AI. Forecasts look 3 and 12 months ahead.</p>
+ <p class="wr-asof">Evidence as of <b data-draw="asof" data-source="hotspots" data-field="as_of" data-row="0">—</b> · Persian and English reporting · Geopolitics, cyber and AI.</p>
+ <p class="wr-note" data-draw="trafficage" data-source="traffic_boxes"></p>
 </header>
 
 <section class="wr-kpis" id="kpis">
  <div class="wr-card" id="kpi-index" data-embeddable>
   <h3>Weighted risk index</h3>
   <div class="wr-big dash-skeleton" data-draw="kidx" data-source="risk_index">—</div>
-  <p class="wr-note">0 if every hotspot were Guarded, 100 if every one were Severe. Weighted by global impact and nudged by trend.</p>
+  <p class="wr-note">Scale of 0–100, weighted by global impact and adjusted for trend.</p>
  </div>
  <div class="wr-card" id="kpi-severe" data-embeddable>
   <h3>Severe or High</h3>
   <div class="wr-big dash-skeleton"><span data-draw="ksev" data-source="level_counts" data-field="severe" data-row="0">—</span> <small>Severe</small> · <span data-draw="khigh" data-source="level_counts" data-field="high" data-row="0">—</span> <small>High</small></div>
-  <p class="wr-note">Of <span data-draw="khot" data-source="level_counts" data-field="total" data-row="0">—</span> hotspots; <span data-draw="kworse" data-source="level_counts" data-field="worsening" data-row="0">—</span> are worsening.</p>
+  <p class="wr-note"><span data-draw="khot" data-source="level_counts" data-field="total" data-row="0">—</span> hotspots · <span data-draw="kworse" data-source="level_counts" data-field="worsening" data-row="0">—</span> worsening.</p>
  </div>
  <div class="wr-card" id="kpi-expected" data-embeddable>
-  <h3>Expected high-impact events, next 12 months</h3>
+  <h3>Expected high-impact events · 12-month window</h3>
   <div class="wr-big dash-skeleton" data-draw="kexp12" data-source="expected_events" data-field="next12" data-row="0">—</div>
-  <p class="wr-note"><span data-draw="kexp3" data-source="expected_events" data-field="next3" data-row="0">—</span> in the next 3 months. The sum of the probabilities of the harmful events rated 4 or 5 for impact.</p>
+  <p class="wr-note"><span data-draw="kexp3" data-source="expected_events" data-field="next3" data-row="0">—</span> in the 3-month window. Includes open risks rated 4 or 5 for impact.</p>
  </div>
  <div class="wr-card" id="kpi-quality" data-embeddable>
   <h3>Evidence quality</h3>
   <div class="wr-big dash-skeleton"><span data-draw="kqual" data-source="evidence_overall" data-field="quality" data-row="0">—</span> <small>out of 100</small></div>
-  <p class="wr-note"><span data-draw="kstale" data-source="evidence_overall" data-field="stale" data-row="0">—</span> hotspots rest on evidence more than 45 days old. Scored from source grades, corroboration, coverage and age.</p>
+  <p class="wr-note"><span data-draw="kstale" data-source="evidence_overall" data-field="stale" data-row="0">—</span> hotspots rest on evidence more than 45 days old. </p>
  </div>
  <div class="wr-card" id="kpi-top" data-embeddable>
-  <h3>Most likely harmful event, next 3 months</h3>
+  <h3>Leading risk · 3-month window</h3>
   <div class="wr-mid dash-skeleton"><span data-draw="ktopp" data-source="top_risk" data-field="p3" data-row="0">—</span></div>
   <p class="wr-note" data-draw="ktopq">—</p>
  </div>
@@ -163,7 +240,7 @@
   <div class="wr-sechd"><h2>Where the risk is</h2>
    <div class="wr-mapbtns"><button type="button" class="wr-btn pri" data-act="tour">Tour the hotspots</button><button type="button" class="wr-btn" data-act="next" hidden>Next hotspot</button><button type="button" class="wr-btn" data-act="stop" hidden>Stop tour</button><button type="button" class="wr-btn" data-act="pause" hidden>Pause rotation</button><button type="button" class="wr-btn" data-act="resume" hidden>Resume rotation</button><button type="button" class="wr-btn" data-act="back" hidden>Back to world map</button></div></div>
   <div class="wr-key" style="margin-bottom:var(--cds-gap-xs)"><span><i class="Severe"></i>Severe</span><span><i class="High"></i>High</span><span><i class="Elevated"></i>Elevated</span><span><i class="Guarded"></i>Guarded</span></div>
-  <p class="wr-note" style="margin-bottom:var(--cds-gap-sm)">Select a hotspot to fly in to a 3D wireframe of the area: real terrain, coastlines and borders, with its key sites and latest evidence. Drag to turn the view; select a site to zoom to it. The tour starts on its own and stops when you touch the view.</p>
+  <p class="wr-note" style="margin-bottom:var(--cds-gap-sm)">Select a hotspot to explore its terrain and evidence. Drag to rotate, or select a site to zoom in.</p>
   <div class="wr-map" data-draw="map" data-source="hotspots places basemap terrain sites features activity indicators traffic traffic_flags traffic_boxes chokepoints hormuz_status" role="region" aria-label="Map of hotspots with a 3D view of each area"></div>
   <p class="wr-note" style="margin-top:var(--cds-gap-sm)">Global, not on the map: <span data-draw="globalhot">—</span></p>
  </div>
@@ -177,7 +254,7 @@
  <p class="wr-lede">Daily vessel transits through five chokepoints (IMF PortWatch, counted from AIS) and an AIS snapshot of the Gulf, via the free straits.live data mirror. Refreshed every hour; the transit counts themselves are published weekly and run a few days behind.</p>
  <div class="wr-kpis" style="margin-top:0">
   <div class="wr-card" id="fl-kpi-tr" data-embeddable><h3>Hormuz transits, latest day</h3><div class="wr-big dash-skeleton" data-draw="fl_tr" data-source="hormuz_status">—</div><p class="wr-note" data-draw="fl_trn" data-source="hormuz_status">—</p></div>
-  <div class="wr-card" id="fl-kpi-hold" data-embeddable><h3>Ships stuck in the Gulf</h3><div class="wr-big dash-skeleton" data-draw="fl_hold" data-source="hormuz_status">—</div><p class="wr-note" data-draw="fl_holdn" data-source="hormuz_status">—</p></div>
+  <div class="wr-card" id="fl-kpi-hold" data-embeddable><h3>Ships holding position in the Gulf</h3><div class="wr-big dash-skeleton" data-draw="fl_hold" data-source="hormuz_status">—</div><p class="wr-note" data-draw="fl_holdn" data-source="hormuz_status">—</p></div>
   <div class="wr-card" id="fl-kpi-brent" data-embeddable><h3>Brent crude</h3><div class="wr-big dash-skeleton" data-draw="fl_br" data-source="hormuz_status">—</div><p class="wr-note" data-draw="fl_brn" data-source="hormuz_status">—</p></div>
   <div class="wr-card" id="fl-kpi-ix" data-embeddable><h3>Hormuz crisis gauge</h3><div class="wr-big dash-skeleton" data-draw="fl_ix" data-source="hormuz_status">—</div><p class="wr-note" data-draw="fl_ixn" data-source="hormuz_status">—</p></div>
  </div>
@@ -245,9 +322,12 @@
   <tbody data-draw="fctable" data-source="forecasts market_gap"></tbody></table></div>
   <div class="wr-card" id="accuracy" style="margin-top:var(--cds-gap-md)" data-embeddable>
   <h3>Track record</h3>
-  <p class="wr-note" style="margin-bottom:var(--cds-gap-sm)">Each forecast is scored against the first probability logged for it, so later revisions can't improve its score. A question resolves Yes as soon as its event happens, and No when its window closes without it. Brier score: 0 is perfect, 0.25 is a coin flip.</p>
-  <div class="wr-tw"><table class="wr-table" data-source="scoring" data-row-key="horizon"><thead><tr><th data-field="horizon">Horizon</th><th data-field="closes">Window closes</th><th data-field="open">Still open</th><th data-field="yes">Resolved Yes</th><th data-field="no">Resolved No</th><th data-field="brier">Brier score</th></tr></thead><tbody data-draw="scoretable" data-source="scoring"></tbody></table></div>
-  <p class="wr-note" style="margin-top:var(--cds-gap-sm)">Next scoring date: <b data-draw="nextclose" data-source="scoring_next" data-field="date" data-row="0">—</b>, in <b data-draw="daysleft" data-source="scoring_next" data-field="days" data-row="0">—</b> days. Forecasts have been logged on <span data-draw="accdays" data-source="accuracy" data-field="logged_days" data-row="0">—</span> days so far.</p>
+  <p class="wr-note" style="margin-bottom:var(--cds-gap-sm)">Only forecasts with a valid original log entry are scored. Expand the audit below to see each original probability and log date. A question resolves Yes as soon as its event happens, and No when its window closes without it. Brier score: 0 is perfect, 0.25 is a coin flip.</p>
+  <div class="wr-tw"><table class="wr-table" data-source="scoring" data-row-key="horizon"><thead><tr><th data-field="horizon">Horizon</th><th data-field="closes">Earliest unresolved deadline</th><th data-field="open">Still open</th><th data-field="yes">Resolved Yes</th><th data-field="no">Resolved No</th><th data-field="unscored">Unscored</th><th data-field="brier">Brier score</th></tr></thead><tbody data-draw="scoretable" data-source="scoring"></tbody></table></div>
+  <details><summary>Forecast score audit</summary><div class="wr-tw"><table class="wr-table">
+   <thead><tr><th>Question</th><th>Horizon</th><th>First logged</th><th>Original</th><th>Outcome</th><th>Brier score</th></tr></thead>
+   <tbody data-draw="scoreaudit" data-source="score_entries"></tbody></table></div></details>
+  <p class="wr-note" style="margin-top:var(--cds-gap-sm)">Earliest unresolved deadline <b data-draw="nextclose" data-source="scoring_next" data-field="date" data-row="0">—</b>, days remaining <b data-draw="daysleft" data-source="scoring_next" data-field="days" data-row="0">—</b>. Forecasts have been logged on <span data-draw="accdays" data-source="accuracy" data-field="logged_days" data-row="0">—</span> days so far.</p>
  </div>
 </section>
 
@@ -286,7 +366,24 @@
 
 <script>
 window.WR={dom:'',hot:'hormuz'};
-const pct=v=>(v==null||v==='')?'—':(+v<1&&+v>0?(+v).toFixed(1):Math.round(+v))+'%';
+function probability(input) {
+  const n = typeof input==='string' && input.trim() ? Number(input) : input;
+  return Number.isFinite(n) && n>=0 && n<=100 ? n : null;
+}
+function pct(input) {
+  const n = probability(input);
+  return n===null ? '—' : n+'%';
+}
+function isOpen(f, result, deadline) {
+  if (f[result]!=null && f[result]!=='') return false;
+  if (!f[deadline]) return true;
+  return Date.parse(f[deadline]+'T23:59:59.999Z') >= Date.now();
+}
+function marketGap(estimate, market) {
+  if (probability(estimate)===null || probability(market)===null) return null;
+  return Math.round((estimate-market)*10)/10;
+}
+const corroborated = r => [true,1,'true','1'].includes(r.corroborated);
 window.WR.pct=pct;
 window.WR.tipOf=(box)=>{let t=box.querySelector('.wr-tip');if(!t){t=document.createElement('div');t.className='wr-tip';t.hidden=true;box.append(t)}return t};
 window.WR.showTip=(box,t,ev,lines)=>{t.replaceChildren(...lines.map((s,i)=>{const d=document.createElement('div');if(i===0)d.style.fontWeight='600';d.textContent=s;return d}));t.hidden=false;const r=box.getBoundingClientRect();let x=ev.clientX-r.left+12,y=ev.clientY-r.top+12;if(x+260>r.width)x=Math.max(0,ev.clientX-r.left-272);t.style.left=x+'px';t.style.top=y+'px'};
@@ -295,24 +392,72 @@ dash.calc('level_counts',{inputs:['hotspots'],title:'Hotspots by level',descript
 dash.calc('risk_index',{inputs:['hotspots'],title:'Weighted risk index',description:'0 to 100. Each hotspot level (Guarded 1 to Severe 4) is moved a third of a level up if worsening or down if easing, then weighted by global impact (1 to 3).',
  fn:(hotspots)=>{if(!hotspots.length)return null;const ts={Worsening:1/3,Steady:0,Easing:-1/3};let n=0,d=0;for(const h of hotspots){const w=+h.weight||1;n+=w*(Math.min(4,Math.max(1,+h.score+(ts[h.trend]||0)))-1);d+=w*3}return Math.round(100*n/d)}});
 dash.calc('expected_events',{inputs:['forecasts'],title:'Expected high-impact events',description:'Sum of the probabilities of unresolved harmful events rated 4 or 5 for impact. A sum of probabilities is the expected number of events, even when the events are linked.',
- fn:(forecasts)=>{const r=forecasts.filter(f=>f.kind==='risk'&&+f.impact>=4&&f.outcome==null);return[{next3:Math.round(d3.sum(r,f=>+f.p3)/10)/10,next12:Math.round(d3.sum(r,f=>+f.p12)/10)/10,questions:r.length}]}});
+ fn:forecasts=>{
+   const risks=forecasts.filter(f=>f.kind==='risk' && [4,5].includes(+f.impact));
+   const three=risks.filter(f=>isOpen(f,'outcome_3m','closes_3m'));
+   const twelve=risks.filter(f=>isOpen(f,'outcome','closes_12m'));
+   function expected(rows, field) {
+     if (!forecasts.length || rows.some(r=>probability(r[field])===null)) return null;
+     return Math.round(d3.sum(rows,r=>+r[field])/10)/10;
+   }
+   return [{next3:expected(three,'p3'), next12:expected(twelve,'p12'), questions:twelve.length}];
+ }});
 dash.calc('evidence_quality',{inputs:['hotspots','indicators'],title:'Evidence quality by hotspot',description:'0 to 100: 60% average source grade (A 1, B 0.75, C 0.45, D 0.15), 25% share corroborated, 15% coverage (four readings or more), then cut 10% if the newest reading is over 14 days older than the assessment and 25% if over 45 days.',
- fn:(hotspots,indicators)=>{const gp={A:1,B:0.75,C:0.45,D:0.15};return hotspots.map(h=>{const rs=indicators.filter(r=>r.hotspot===h.id);if(!rs.length)return{id:h.id,quality:0,newest:null,age_days:null,readings:0};const newest=rs.map(r=>r.date).sort().pop();const age=Math.round((new Date(h.as_of+'T00:00:00Z')-new Date(newest+'T00:00:00Z'))/864e5);const base=0.6*d3.mean(rs,r=>gp[r.grade]??0.15)+0.25*d3.mean(rs,r=>r.corroborated?1:0)+0.15*Math.min(1,rs.length/4);const f=age<=14?1:age<=45?0.9:0.75;return{id:h.id,quality:Math.round(100*base*f),newest,age_days:age,readings:rs.length}})}});
+ fn:(hotspots,indicators)=>{const gp={A:1,B:0.75,C:0.45,D:0.15};return hotspots.map(h=>{const rs=indicators.filter(r=>r.hotspot===h.id && Number.isFinite(Date.parse(r.date)) && r.date<=h.as_of);if(!rs.length)return{id:h.id,quality:0,newest:null,age_days:null,readings:0};const newest=rs.map(r=>r.date).sort().pop();const age=Math.round((new Date(h.as_of+'T00:00:00Z')-new Date(newest+'T00:00:00Z'))/864e5);const base=0.6*d3.mean(rs,r=>gp[r.grade]??0.15)+0.25*d3.mean(rs,r=>corroborated(r)?1:0)+0.15*Math.min(1,rs.length/4);const f=age<=14?1:age<=45?0.9:0.75;return{id:h.id,quality:Math.round(100*base*f),newest,age_days:age,readings:rs.length}})}});
 dash.calc('evidence_overall',{inputs:['evidence_quality'],title:'Overall evidence quality',description:'Average evidence quality across hotspots, and how many rest on evidence more than 45 days old.',
  fn:(evidence_quality)=>evidence_quality.length?[{quality:Math.round(d3.mean(evidence_quality,r=>r.quality)),stale:evidence_quality.filter(r=>r.age_days==null||r.age_days>45).length}]:[]});
 dash.calc('market_gap',{inputs:['forecasts'],title:'Our forecast minus the market',description:'Our probability minus the prediction-market price, in percentage points, only where a market matches the same horizon.',
- fn:(forecasts)=>forecasts.map(f=>({id:f.id,gap3:f.market_p3==null?null:Math.round((f.p3-f.market_p3)*10)/10,gap12:f.market_p12==null?null:Math.round((f.p12-f.market_p12)*10)/10}))});
-dash.calc('scoring',{inputs:['forecasts','forecast_log'],title:'Forecast scoring by horizon',description:'For each horizon: when its window closes, how many questions are open or resolved, and the Brier score of resolved ones, using the first probability logged for each question (0 is perfect, 0.25 is a coin flip).',
- fn:(forecasts,forecast_log)=>{const first=id=>forecast_log.filter(r=>r.id===id).sort((a,b)=>a.date.localeCompare(b.date))[0];
-  return[['3 months','p3','outcome_3m','closes_3m'],['12 months','p12','outcome','closes_12m']].map(([horizon,p,o,c])=>{const res=forecasts.filter(f=>f[o]===0||f[o]===1);
-   return{horizon,closes:d3.max(forecasts,f=>f[c])||null,open:forecasts.length-res.length,yes:res.filter(f=>f[o]===1).length,no:res.filter(f=>f[o]===0).length,
-    brier:res.length?Math.round(1000*d3.mean(res,f=>{const q=(first(f.id)||f)[p]/100;return(q-f[o])**2}))/1000:null}})}});
-dash.calc('scoring_next',{inputs:['scoring'],title:'Next scoring date',description:'The earliest window close that still has open questions, and the whole days left until it, counted from today.',
- fn:(scoring)=>{const n=scoring.filter(r=>r.open>0&&r.closes).sort((a,b)=>a.closes.localeCompare(b.closes))[0];if(!n)return[];return[{date:n.closes,days:Math.max(0,Math.ceil((new Date(n.closes+'T23:59:59Z')-Date.now())/864e5))}]}});
-dash.calc('accuracy',{inputs:['scoring','forecast_log'],title:'Forecast accuracy',description:'Forecasts scored so far across both horizons, their Brier score, and the number of days forecasts have been logged.',
- fn:(scoring,forecast_log)=>{const n=d3.sum(scoring,r=>r.yes+r.no),b=scoring.filter(r=>r.brier!=null);return[{resolved:n,brier:n?Math.round(1000*d3.sum(b,r=>r.brier*(r.yes+r.no))/n)/1000:null,logged_days:new Set(forecast_log.map(r=>r.date)).size}]}});
-dash.calc('top_risk',{inputs:['forecasts'],title:'Most likely harmful event, next 3 months',description:'The harmful event with the highest 3-month probability.',
- fn:(forecasts)=>{const r=forecasts.filter(f=>f.kind==='risk').sort((a,b)=>b.p3-a.p3)[0];return r?[{question:r.question,p3:r.p3}]:[]}});
+ fn:forecasts=>forecasts.map(f=>({id:f.id,gap3:marketGap(f.p3,f.market_p3),gap12:marketGap(f.p12,f.market_p12)}))});
+const horizons = [
+  ['3 months', 'p3', 'outcome_3m', 'closes_3m'],
+  ['12 months', 'p12', 'outcome', 'closes_12m']
+];
+dash.calc('score_entries', {inputs:['forecasts','forecast_log'], title:'Forecast score audit',
+ description:'First logged estimates and outcomes for each horizon.',
+ fn:(forecasts, log)=>{
+  const originals = new Map();
+  for (const row of log) {
+    const first = originals.get(row.id);
+    if (!first || String(row.date || '') < String(first.date || '')) originals.set(row.id, row);
+  }
+  return forecasts.flatMap(f => horizons.map(([horizon, field, result, deadline])=>{
+    const first = originals.get(f.id);
+    const value = probability(first?.[field]);
+    const logged = Date.parse(first?.date);
+    const cutoff = [f[deadline], result==='outcome_3m' ? f.resolved_3m_on : f.resolved_on]
+      .filter(Boolean).map(date=>Date.parse(date.length===10 ? date+'T23:59:59.999Z' : date));
+    const valid = value!==null && Number.isFinite(logged) && cutoff.every(end=>logged<=end);
+    const outcome = [0,1,'0','1'].includes(f[result]) ? Number(f[result]) : null;
+    return {id:f.id, question:f.question, horizon, closes:f[deadline], outcome,
+      logged:first?.date || null, original:valid ? value : null,
+      brier:valid && outcome !== null ? (value/100 - outcome)**2 : null};
+  }));
+ }});
+dash.calc('scoring', {inputs:['score_entries'], title:'Forecast scoring by horizon',
+ description:'Resolved outcomes, unscored questions and the earliest outstanding deadline.',
+ fn:entries=>horizons.map(([horizon])=>{
+   const rows = entries.filter(r=>r.horizon===horizon);
+   const open = rows.filter(r=>r.outcome===null);
+   const scored = rows.filter(r=>r.brier!==null);
+   return {horizon, closes:open.map(r=>r.closes).filter(Boolean).sort()[0] || null,
+     open:open.length, yes:rows.filter(r=>r.outcome===1).length, no:rows.filter(r=>r.outcome===0).length,
+     scored:scored.length, unscored:rows.length-open.length-scored.length,
+     brier:scored.length ? d3.mean(scored,r=>r.brier) : null};
+ })});
+dash.calc('scoring_next',{inputs:['scoring'],title:'Next scoring date',description:'Earliest deadline among open questions.',
+ fn:scoring=>{
+   const date = scoring.map(r=>r.closes).filter(Boolean).sort()[0];
+   return date ? [{date, days:Math.max(0,Math.ceil((Date.parse(date+'T23:59:59Z')-Date.now())/864e5))}] : [];
+ }});
+dash.calc('accuracy',{inputs:['scoring','forecast_log'],title:'Forecast accuracy',description:'Brier score across all scored outcomes.',
+ fn:(rows,log)=>{
+   const scored = d3.sum(rows,r=>r.scored);
+   return [{resolved:d3.sum(rows,r=>r.yes+r.no), scored,
+     brier:scored ? Math.round(1000*d3.sum(rows,r=>r.brier*r.scored)/scored)/1000 : null,
+     logged_days:new Set(log.map(r=>r.date)).size}];
+ }});
+dash.calc('top_risk',{inputs:['forecasts'],title:'Leading risk · 3-month window',description:'The harmful event with the highest 3-month probability.',
+ fn:(forecasts)=>{const r=forecasts.filter(f=>f.kind==='risk'&&isOpen(f,'outcome_3m','closes_3m')&&probability(f.p3)!==null).sort((a,b)=>b.p3-a.p3)[0];return r?[{question:r.question,p3:r.p3}]:[]}});
 </script>
 
 <script>
@@ -334,9 +479,9 @@ txt('ktopp',()=>{const d=dash.data('top_risk');return d.status==='ok'&&d.data[0]
 txt('ktopq',()=>{const d=dash.data('top_risk');return d.status==='ok'&&d.data[0]?d.data[0].question:null});
 dash.draw('take',el=>{const c=dash.data('level_counts'),i=dash.data('risk_index'),t=dash.data('top_risk'),h=dash.data('hotspots');
  if(c.status!=='ok'||i.status!=='ok'||!c.data[0]){el.textContent='—';return}
- const x=c.data[0],sev=h.data.filter(r=>r.level==='Severe').map(r=>r.name),lvl=i.data>=70?'very high':i.data>=55?'high':i.data>=40?'elevated':'moderate';
- const top=t.status==='ok'&&t.data[0]?` The most likely harmful event in the next three months: ${t.data[0].question.charAt(0).toLowerCase()+t.data[0].question.slice(1)} (${window.WR.pct(t.data[0].p3)}).`:'';
- el.textContent=`World risk is ${lvl}: ${x.severe} hotspot${x.severe===1?' is':'s are'} Severe (${sev.join(' and ')}), ${x.high} ${x.high===1?'is':'are'} High, and ${x.worsening} ${x.worsening===1?'is':'are'} worsening.${top}`});
+ const sev=h.data.filter(r=>r.level==='Severe').map(r=>r.name),lvl=i.data>=70?'very high':i.data>=55?'high':i.data>=40?'elevated':'moderate';
+ const top=t.status==='ok'&&t.data[0]?` Leading risk in the 3-month window — ${t.data[0].question.charAt(0).toLowerCase()+t.data[0].question.slice(1)} (${window.WR.pct(t.data[0].p3)}).`:'';
+ el.textContent = [`World risk is ${lvl}.`,sev.length ? `${sev.join(' and ')} ${sev.length===1?'is':'are'} rated Severe.` : '',top.trim()].filter(Boolean).join(' ');});
 </script>
 
 <script>
@@ -355,7 +500,7 @@ dash.draw('hottable',tb=>{const d=dash.data('hotspots');tb.replaceChildren();
   const wt=tr.insertCell();wt.className='nw';wt.textContent=({1:'Regional',2:'Wide',3:'Global'}[r.weight]||'—');
   const ev=tr.insertCell();ev.className='nw';const e=EQ.get(r.id);
   if(e){const v=document.createElement('b');v.textContent=e.quality;v.style.color=e.quality>=70?'var(--color-ok)':e.quality>=50?'var(--color-warn)':'var(--color-bad)';ev.append(v);
-   const s=document.createElement('div');s.className='wr-note';s.textContent=`${e.readings} reading${e.readings===1?'':'s'} · newest ${e.age_days==null?'—':e.age_days<=1?'today':e.age_days+' days old'}`;ev.append(s)}else ev.textContent='—';
+   const s=document.createElement('div');s.className='wr-note';s.textContent=`${e.readings} reading${e.readings===1?'':'s'} · newest ${e.age_days==null?'—':e.age_days===0?'on assessment date':e.age_days===1?'1 day old':e.age_days+' days old'}`;ev.append(s)}else ev.textContent='—';
   const j=tr.insertCell();j.className='j';j.textContent=r.judgement}});
 </script>
 
@@ -364,7 +509,7 @@ const {tipOf,showTip}=window.WR;
 for(const i of document.querySelectorAll('.wr-legend i[data-c]'))i.style.background=dash.colors[+i.dataset.c];
 dash.draw('fcchart',el=>{const d=dash.data('forecasts');el.replaceChildren();
  if(d.status==='error'){el.textContent='The forecast data failed to load.';return}if(d.status!=='ok'){el.textContent='—';return}
- const rows=d.data.slice().sort((a,b)=>b.p12-a.p12),W=el.clientWidth,narrow=W<480,rh=26,M={t:22,r:16,b:8,l:narrow?120:200},H=M.t+rows.length*rh+M.b;
+ const rows=d.data.filter(r=>probability(r.p3)!==null && probability(r.p12)!==null).sort((a,b)=>b.p12-a.p12),W=el.clientWidth,narrow=W<480,rh=26,M={t:22,r:16,b:8,l:narrow?120:200},H=M.t+rows.length*rh+M.b;
  const svg=d3.select(el).append('svg').attr('height',H).attr('viewBox',`0 0 ${W} ${H}`);
  const x=d3.scaleLinear().domain([0,100]).range([M.l,W-M.r]);
  svg.append('g').selectAll('line').data([0,25,50,75,100]).join('line').attr('x1',v=>x(v)).attr('x2',v=>x(v)).attr('y1',M.t-4).attr('y2',H-M.b).style('stroke','var(--cds-chart-grid)');
@@ -381,7 +526,7 @@ dash.draw('fcchart',el=>{const d=dash.data('forecasts');el.replaceChildren();
 });
 dash.draw('matrix',el=>{const d=dash.data('forecasts');el.replaceChildren();
  if(d.status==='error'){el.textContent='The forecast data failed to load.';return}if(d.status!=='ok'){el.textContent='—';return}
- const rows=d.data.filter(r=>r.kind==='risk'),W=el.clientWidth,H=Math.max(300,Math.min(420,W*0.75)),M={t:12,r:16,b:38,l:44};
+ const rows=d.data.filter(r=>r.kind==='risk' && probability(r.p12)!==null),W=el.clientWidth,H=Math.max(300,Math.min(420,W*0.75)),M={t:12,r:16,b:38,l:44};
  const svg=d3.select(el).append('svg').attr('height',H).attr('viewBox',`0 0 ${W} ${H}`);
  const x=d3.scaleLinear().domain([0,100]).range([M.l,W-M.r]),y=d3.scaleLinear().domain([0.5,5.5]).range([H-M.b,M.t]);
  svg.append('rect').attr('x',x(50)).attr('y',y(5.5)).attr('width',x(100)-x(50)).attr('height',y(3.5)-y(5.5)).style('fill','var(--cds-chart-status-critical)').style('opacity',0.08);
@@ -436,19 +581,31 @@ dash.draw('evtable',tb=>{const d=dash.data('indicators');tb.replaceChildren();
   const s=tr.insertCell();const lg=document.createElement('span');lg.className='wr-lang';lg.textContent=r.lang;s.append(lg);
   if(/^https?:\/\//.test(r.url||'')){const a=document.createElement('a');a.href=r.url;a.target='_blank';a.rel='noopener';a.textContent=r.source;s.append(a)}else s.append(r.source);
   const gd=tr.insertCell();gd.className='nw';const gb=document.createElement('b');gb.textContent=r.grade||'—';gb.title={A:'Primary or official data',B:'Established independent outlet or think tank',C:'Interested party, state-aligned, vendor or aggregator',D:'Unverified one-sided claim'}[r.grade]||'';gb.style.color={A:'var(--color-ok)',B:'var(--color-fg)',C:'var(--color-warn)',D:'var(--color-bad)'}[r.grade]||'';gd.append(gb);
-  const cn=document.createElement('div');cn.className='wr-note';cn.textContent=(r.corroborated?'Corroborated':'Single source')+(r.kind&&r.kind!=='fact'?' · '+r.kind:'');gd.append(cn);
+  const cn=document.createElement('div');cn.className='wr-note';cn.textContent=(corroborated(r)?'Corroborated':'Single source')+(r.kind&&r.kind!=='fact'?' · '+r.kind:'');gd.append(cn);
   const sl=tr.insertCell();sl.textContent=r.slant;sl.style.color='var(--color-fg-muted)'}});
 </script>
 
 <script>
+dash.draw('scoreaudit',tb=>{
+  tb.replaceChildren();
+  const entries = dash.data('score_entries');
+  if (entries.status !== 'ok') return;
+  for (const r of entries.data) {
+    const tr = tb.insertRow();
+    const outcome = r.outcome === null ? (r.closes && r.closes < new Date().toISOString().slice(0,10) ? 'Awaiting review' : 'Open') : r.outcome ? 'Yes' : 'No';
+    const score = r.outcome === null ? '—' : r.brier === null ? 'Unscored' : r.brier.toFixed(3);
+    for (const value of [r.question,r.horizon,r.logged || 'Missing',r.original === null ? '—' : r.original+'%',outcome,score])
+      tr.insertCell().textContent = value;
+  }
+});
 dash.draw('scoretable',tb=>{const d=dash.data('scoring');tb.replaceChildren();
- if(d.status==='error'){const td=tb.insertRow().insertCell();td.colSpan=6;td.textContent='The scoring failed to load.';return}if(d.status!=='ok')return;
+ if(d.status==='error'){const td=tb.insertRow().insertCell();td.colSpan=7;td.textContent='The scoring failed to load.';return}if(d.status!=='ok')return;
  const f=d3.utcFormat('%-d %b %Y');
  for(const r of d.data){const tr=tb.insertRow();tr.dataset.key=r.horizon;
   const a=tr.insertCell();a.className='nw';const b=document.createElement('b');b.textContent=r.horizon;a.append(b);
   const c=tr.insertCell();c.className='nw';c.textContent=r.closes?f(new Date(r.closes+'T00:00:00Z')):'—';
-  for(const k of ['open','yes','no']){const x=tr.insertCell();x.className='n';x.textContent=r[k]}
-  const br=tr.insertCell();br.className='n';if(r.brier==null){br.textContent='Not yet';br.style.color='var(--color-fg-muted)'}else br.textContent=r.brier.toFixed(3)}});
+  for(const k of ['open','yes','no','unscored']){const x=tr.insertCell();x.className='n';x.textContent=r[k]}
+  const br=tr.insertCell();br.className='n';if(r.brier==null){br.textContent=r.unscored?'Unscored':'Not yet';br.style.color='var(--color-fg-muted)'}else br.textContent=r.brier.toFixed(3)}});
 dash.onData(()=>{const d=dash.data('traffic_boxes');if(d.status!=='ok')return;
  const f=d.data.filter(r=>r.kind==='feed'&&(r.box==='ais'||r.box==='digitraffic'||r.box==='opensky')),off=f.length>0&&f.every(r=>r.status!=='ok');
  for(const e of document.querySelectorAll('#live-tracking'))e.hidden=off;
@@ -462,6 +619,7 @@ dash.onData(()=>{const d=dash.data('traffic_boxes');if(d.status!=='ok')return;
 <script src="flows.js"></script>
 
 <script>
+{
 const {tipOf,showTip}=window.WR;
 dash.draw('histnote',el=>{const d=dash.data('history');if(d.status!=='ok'||!d.data.length){el.textContent='—';return}
  const f=d3.utcFormat('%-d %B %Y'),first=d.data[0],last=d.data[d.data.length-1];
@@ -481,4 +639,5 @@ dash.draw('histchart',el=>{const d=dash.data('history');el.replaceChildren();
   .on('pointermove',(ev,r)=>showTip(el,tip,ev,[d3.utcFormat('%-d %B %Y')(r.t),`Index ${r.index} · ${r.severe} Severe, ${r.high} High`]))
   .on('pointerleave',()=>{tip.hidden=true});
 });
+}
 </script>
