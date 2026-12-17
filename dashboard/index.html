@@ -122,125 +122,38 @@
 .wr-rp-s{width:min(300px,36vw);accent-color:var(--color-fg)}
 .wr-rp-t{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--color-fg-muted);min-width:118px}
 .wr-map.wide .wr-rp{left:calc(50% - 166px)}
-
-/* Atlas palette and layout */
-.wr {
-  --color-bg:#f3f5f3; --color-panel:#fff; --color-fg:#102e39; --color-fg-muted:#506771;
-  --color-border-line:#d7e0df; --color-bad:#bc3933; --color-warn:#a15709; --color-ok:#007565;
-  --cds-chart-grid:#d3e1e0; --cds-chart-muted:#738994; --cds-chart-axis:#536a74;
-  --cds-surface-popover:white; --cds-border:#d7e0df; --cds-text-secondary:#506771;
-  --cds-gap-xs:6px; --cds-gap-sm:12px; --cds-gap-md:16px; --cds-gap-lg:22px; --cds-gap-xl:36px;
-  --cds-pad-lg:clamp(16px,1.6vw,24px); --cds-radius:14px; --cds-font-size-caption:14px;
-  --cds-font-size-body:16px; --cds-font-size-title:38px; --cds-font-size-heading:23px;
-  --cds-font-weight-medium:600; --font-anthropic-sans:Inter,"Segoe UI",Arial,sans-serif;
-  --font-anthropic-serif:Georgia,serif;
-  color-scheme:light; background:var(--color-bg); padding:clamp(12px,2.4vw,40px);
-  line-height:1.48; font-variant-numeric:tabular-nums; container-type:inline-size;
-}
-.wr #top {
-  position:relative; isolation:isolate; overflow:hidden; border-radius:18px;
-  background:radial-gradient(ellipse at 83% 45%,#115064,transparent 50%),linear-gradient(115deg,#081f30,#073643);
-  padding:clamp(22px,3.4vw,54px); color:white;
-}
-.wr .atlas-earth {position:absolute;right:-3%;top:50%;width:53%;transform:translateY(-50%);z-index:-1;pointer-events:none}
-.wr .atlas-copy {max-width:55%}
-.wr .atlas-date {color:#89e3d5;font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
-.wr #top h1 {font:normal clamp(40px,5.1vw,84px)/1.04 Georgia,serif;letter-spacing:-.05em;margin:14px 0 18px}
-.wr #top em {color:#ffce86}
-.wr .wr-take {color:#e1edf0;font-size:clamp(16px,1.3vw,20px);line-height:1.5}
-.wr #top .wr-note {color:#b2dedc;margin-top:18px}
-.wr #top .wr-note[style*="--color-warn"] {--color-warn:#ffd089}
-.wr .atlas-links {display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-.wr .atlas-links a {border:1px solid #ffffff45;color:#fff;text-decoration:none;border-radius:7px;padding:7px 13px;font-size:14px}
-.wr .atlas-links a:hover,.wr .atlas-links a:first-child {background:#a3edda;color:#073342;border-color:transparent}
-.wr .wr-card {box-shadow:0 4px 14px #0a354307}
-.wr .wr-kpis {gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr))}
-.wr #kpis {grid-template-columns:repeat(5,minmax(0,1fr))}
-.wr #kpis .wr-card {border-top:4px solid var(--accent);display:flex;flex-direction:column}
-.wr #kpi-index {--accent:#087c74}
-.wr #kpi-severe {--accent:#bf443e}
-.wr #kpi-expected {--accent:#485fa4}
-.wr #kpi-quality {--accent:#217450}
-.wr #kpi-top {--accent:#a65a0f}
-.wr #kpis h3 {color:var(--color-fg);line-height:1.35;min-height:2.7em}
-.wr #kpis :is(.wr-big,.wr-mid) {color:var(--accent);font:600 clamp(30px,3vw,46px)/1.2 var(--font-anthropic-sans);letter-spacing:-.045em;margin:6px 0 10px}
-.wr #kpis small {letter-spacing:0;font-weight:400}
-.wr #kpi-severe .wr-big {font-size:clamp(23px,2vw,32px);line-height:1.65}
-.wr .atlas-meter {height:6px;border-radius:6px;margin:3px 0 12px;background:#e4edec;overflow:hidden}
-.wr .atlas-meter::before {content:"";display:block;width:var(--score,0%);height:100%;background:var(--accent)}
-.wr #kpi-index .wr-big::after {content:" / 100";font:400 14px var(--font-anthropic-sans);color:var(--color-fg-muted);letter-spacing:0}
-.wr summary {cursor:pointer;color:#096b65;font-weight:600;font-size:14px;padding:8px 0}
-.wr summary:hover {text-decoration:underline}
-.wr :focus-visible {outline:3px solid #339cbd;outline-offset:3px}
-.wr .wr-sec,.wr #accuracy {scroll-margin-top:18px}
-.wr h2,.wr #accuracy h3 {font:normal 30px/1.2 Georgia,serif;letter-spacing:-.03em;color:#0c3846}
-.wr .wr-table th {background:#eaf1f0;color:#284c54}
-.wr .wr-table :is(td,th) {padding:12px 10px}
-.wr .wr-table tbody tr:hover {background:#f0faf7}
-.wr .wr-table[data-source=scoring] :is(td,th):nth-child(n+3) {text-align:right}
-.wr [data-draw=scoreaudit] td:last-child,.wr [data-draw=scoretable] td:last-child {font-weight:650;color:#08695f}
-.wr .wr-btn.pri,.wr .wr-tabs button.on {background:#086c66;color:white;border-color:#086c66}
-.wr .wr-feeds {row-gap:10px}
-.wr .wr-feed i {margin-right:8px}
-@container (max-width:1030px) {
-  .wr #kpis {grid-template-columns:repeat(3,minmax(0,1fr))}
-  .wr #kpi-top {grid-column:span 2}
-  .wr .atlas-earth {width:60%;right:-10%}
-}
-@container (max-width:710px) {
-  .wr #kpis {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .wr .atlas-copy {max-width:none}
-  .wr .atlas-earth {top:0;right:-60px;transform:none;width:260px;opacity:.28}
-  .wr #top h1 {font-size:40px}
-  .wr .wr-kpis {gap:10px}
-  .wr #kpis .wr-card {padding:13px}
-  .wr #kpis small {display:block;font-size:13px}
-  .wr #kpi-severe .wr-big {display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-}
-@container (max-width:350px) {
-  .wr #kpis {grid-template-columns:1fr}
-  .wr #kpi-top {grid-column:auto}
-}
 </style>
 <div class="wr">
 <header id="top">
- <canvas class="atlas-earth" width="920" height="680" data-draw="atlasEarth" data-source="basemap" aria-hidden="true"></canvas>
- <div class="atlas-copy">
-  <div class="atlas-date">Risk briefing &nbsp; / &nbsp; <span data-draw="asof" data-source="hotspots">—</span></div>
-  <h1>World risk <em>today</em></h1>
-  <p class="wr-take" data-draw="take" data-source="level_counts risk_index top_risk hotspots">—</p>
-  <p class="wr-note" data-draw="trafficage" data-source="traffic_boxes"></p>
-  <nav class="atlas-links" aria-label="Dashboard sections">
-   <a href="#map">Explore map</a><a href="#live">Traffic</a><a href="#forecasts">Forecasts</a><a href="#evidence">Evidence</a><a href="#history">History</a>
-  </nav>
- </div>
+ <h1>World risk today</h1>
+ <p class="wr-take" data-draw="take">—</p>
+ <p class="wr-asof">Evidence as of <b data-draw="asof" data-source="hotspots" data-field="as_of" data-row="0">—</b>, updated each morning from Persian and English reporting. Covers geopolitics and conflict, plus cyber and AI. Forecasts look 3 and 12 months ahead.</p>
+ <p class="wr-note" data-draw="trafficage" data-source="traffic_boxes"></p>
 </header>
 
 <section class="wr-kpis" id="kpis">
  <div class="wr-card" id="kpi-index" data-embeddable>
   <h3>Weighted risk index</h3>
   <div class="wr-big dash-skeleton" data-draw="kidx" data-source="risk_index">—</div>
-  <div class="atlas-meter" aria-hidden="true" data-draw="riskMeter" data-source="risk_index"></div>
-  <details><summary>How it’s weighted</summary><p class="wr-note">0 if every hotspot were Guarded, 100 if every one were Severe. Weighted by global impact and nudged by trend.</p></details>
+  <p class="wr-note">0 if every hotspot were Guarded, 100 if every one were Severe. Weighted by global impact and nudged by trend.</p>
  </div>
  <div class="wr-card" id="kpi-severe" data-embeddable>
   <h3>Severe or High</h3>
   <div class="wr-big dash-skeleton"><span data-draw="ksev" data-source="level_counts" data-field="severe" data-row="0">—</span> <small>Severe</small> · <span data-draw="khigh" data-source="level_counts" data-field="high" data-row="0">—</span> <small>High</small></div>
-  <p class="wr-note"><span data-draw="khot" data-source="level_counts" data-field="total" data-row="0">—</span> hotspots · <span data-draw="kworse" data-source="level_counts" data-field="worsening" data-row="0">—</span> worsening.</p>
+  <p class="wr-note">Of <span data-draw="khot" data-source="level_counts" data-field="total" data-row="0">—</span> hotspots; <span data-draw="kworse" data-source="level_counts" data-field="worsening" data-row="0">—</span> are worsening.</p>
  </div>
  <div class="wr-card" id="kpi-expected" data-embeddable>
-  <h3>High-impact events expected in 12 months</h3>
+  <h3>Expected high-impact events, next 12 months</h3>
   <div class="wr-big dash-skeleton" data-draw="kexp12" data-source="expected_events" data-field="next12" data-row="0">—</div>
-  <p class="wr-note"><span data-draw="kexp3" data-source="expected_events" data-field="next3" data-row="0">—</span> expected in 3 months. Includes impact ratings of 4 or 5.</p>
+  <p class="wr-note"><span data-draw="kexp3" data-source="expected_events" data-field="next3" data-row="0">—</span> in the next 3 months. The sum of the probabilities of the harmful events rated 4 or 5 for impact.</p>
  </div>
  <div class="wr-card" id="kpi-quality" data-embeddable>
   <h3>Evidence quality</h3>
   <div class="wr-big dash-skeleton"><span data-draw="kqual" data-source="evidence_overall" data-field="quality" data-row="0">—</span> <small>out of 100</small></div>
-  <div class="atlas-meter" aria-hidden="true" data-draw="qualityMeter" data-source="evidence_overall"></div>
-  <p class="wr-note"><span data-draw="kstale" data-source="evidence_overall" data-field="stale" data-row="0">—</span> hotspots with evidence over 45 days old.</p>
+  <p class="wr-note"><span data-draw="kstale" data-source="evidence_overall" data-field="stale" data-row="0">—</span> hotspots rest on evidence more than 45 days old. Scored from source grades, corroboration, coverage and age.</p>
  </div>
  <div class="wr-card" id="kpi-top" data-embeddable>
-  <h3>Top risk over 3 months</h3>
+  <h3>Most likely harmful event, next 3 months</h3>
   <div class="wr-mid dash-skeleton"><span data-draw="ktopp" data-source="top_risk" data-field="p3" data-row="0">—</span></div>
   <p class="wr-note" data-draw="ktopq">—</p>
  </div>
@@ -265,7 +178,7 @@
  <p class="wr-lede">Daily vessel transits through five chokepoints (IMF PortWatch, counted from AIS) and an AIS snapshot of the Gulf, via the free straits.live data mirror. Refreshed every hour; the transit counts themselves are published weekly and run a few days behind.</p>
  <div class="wr-kpis" style="margin-top:0">
   <div class="wr-card" id="fl-kpi-tr" data-embeddable><h3>Hormuz transits, latest day</h3><div class="wr-big dash-skeleton" data-draw="fl_tr" data-source="hormuz_status">—</div><p class="wr-note" data-draw="fl_trn" data-source="hormuz_status">—</p></div>
-  <div class="wr-card" id="fl-kpi-hold" data-embeddable><h3>Ships holding position in the Gulf</h3><div class="wr-big dash-skeleton" data-draw="fl_hold" data-source="hormuz_status">—</div><p class="wr-note" data-draw="fl_holdn" data-source="hormuz_status">—</p></div>
+  <div class="wr-card" id="fl-kpi-hold" data-embeddable><h3>Ships stuck in the Gulf</h3><div class="wr-big dash-skeleton" data-draw="fl_hold" data-source="hormuz_status">—</div><p class="wr-note" data-draw="fl_holdn" data-source="hormuz_status">—</p></div>
   <div class="wr-card" id="fl-kpi-brent" data-embeddable><h3>Brent crude</h3><div class="wr-big dash-skeleton" data-draw="fl_br" data-source="hormuz_status">—</div><p class="wr-note" data-draw="fl_brn" data-source="hormuz_status">—</p></div>
   <div class="wr-card" id="fl-kpi-ix" data-embeddable><h3>Hormuz crisis gauge</h3><div class="wr-big dash-skeleton" data-draw="fl_ix" data-source="hormuz_status">—</div><p class="wr-note" data-draw="fl_ixn" data-source="hormuz_status">—</p></div>
  </div>
@@ -460,82 +373,11 @@ txt('nextclose',()=>dlong(row0('scoring_next','date')));txt('daysleft',()=>row0(
 txt('fcopen',()=>dlong(row0('forecasts','window_open')));txt('fc3',()=>dlong(row0('forecasts','closes_3m')));txt('fc12',()=>dlong(row0('forecasts','closes_12m')));
 txt('ktopp',()=>{const d=dash.data('top_risk');return d.status==='ok'&&d.data[0]?window.WR.pct(d.data[0].p3):null});
 txt('ktopq',()=>{const d=dash.data('top_risk');return d.status==='ok'&&d.data[0]?d.data[0].question:null});
-
-function drawMeter(el, score) {
-  el.hidden = !Number.isFinite(score);
-  el.style.setProperty('--score', Math.min(100,Math.max(0,score))+'%');
-}
-dash.draw('riskMeter',el=>drawMeter(el,ok('risk_index') ? dash.data('risk_index').data : null));
-dash.draw('qualityMeter',el=>drawMeter(el,row0('evidence_overall','quality')));
-
-// Decorative globe uses the same coastlines as the interactive map.
-dash.draw('atlasEarth', canvas => {
-  const land = dash.data('basemap');
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  const projection = d3.geoOrthographic().rotate([-47,-24,-12]).scale(295).translate([460,340]);
-  const path = d3.geoPath(projection,ctx);
-  const sphere = {type:'Sphere'};
-  ctx.clearRect(0,0,920,680);
-  ctx.save();
-  ctx.beginPath();
-  path(sphere);
-  const ocean = ctx.createRadialGradient(335,135,15,460,340,335);
-  ocean.addColorStop(0,'#1e7581');
-  ocean.addColorStop(0.78,'#0b3a51');
-  ocean.addColorStop(1,'#061d32');
-  ctx.shadowColor='#54cabc88';
-  ctx.shadowBlur=36;
-  ctx.fillStyle=ocean;
-  ctx.fill();
-  ctx.shadowBlur=0;
-  ctx.strokeStyle='#7adace';
-  ctx.lineWidth=2;
-  ctx.stroke();
-  ctx.clip();
-  ctx.beginPath();
-  path(d3.geoGraticule().step([15,15])());
-  ctx.strokeStyle='#a7e7ed40';
-  ctx.lineWidth=1;
-  ctx.stroke();
-  if (land.status==='ok' && land.data?.features) {
-    ctx.beginPath();
-    path(land.data);
-    ctx.fillStyle='#58b9b6';
-    ctx.fill();
-    ctx.strokeStyle='#b9f3de';
-    ctx.stroke();
-    ctx.clip();
-    ctx.fillStyle='#a6ecd8';
-    for (let y=45;y<635;y+=6) {
-      for (let x=165;x<755;x+=6) ctx.fillRect(x,y,2,2);
-    }
-  }
-  ctx.restore();
-  ctx.save();
-  ctx.translate(460,340);
-  ctx.rotate(-0.38);
-  ctx.strokeStyle='#ffcb7fa6';
-  ctx.lineWidth=1.6;
-  ctx.beginPath();
-  ctx.ellipse(0,0,422,109,0,-0.78,Math.PI+0.78);
-  ctx.stroke();
-  ctx.fillStyle='#ffe1a0';
-  ctx.shadowBlur=16;
-  ctx.shadowColor='#ffba58';
-  ctx.beginPath();
-  ctx.arc(370,52.4,6,0,Math.PI*2);
-  ctx.fill();
-  ctx.restore();
-});
-
 dash.draw('take',el=>{const c=dash.data('level_counts'),i=dash.data('risk_index'),t=dash.data('top_risk'),h=dash.data('hotspots');
  if(c.status!=='ok'||i.status!=='ok'||!c.data[0]){el.textContent='—';return}
  const x=c.data[0],sev=h.data.filter(r=>r.level==='Severe').map(r=>r.name),lvl=i.data>=70?'very high':i.data>=55?'high':i.data>=40?'elevated':'moderate';
- const top=t.status==='ok'&&t.data[0]?` Leading three-month forecast (${window.WR.pct(t.data[0].p3)}) — ${t.data[0].question.replace(/[.]$/,'')}.`:'';
- const severe = sev.length ? sev.join(' and ') + (sev.length===1 ? ' is' : ' are') + ' rated Severe.' : '';
- el.textContent = [`Overall risk is ${lvl}.`, severe, top.trim()].filter(Boolean).join(' ');
-});
+ const top=t.status==='ok'&&t.data[0]?` The most likely harmful event in the next three months: ${t.data[0].question.charAt(0).toLowerCase()+t.data[0].question.slice(1)} (${window.WR.pct(t.data[0].p3)}).`:'';
+ el.textContent=`World risk is ${lvl}: ${x.severe} hotspot${x.severe===1?' is':'s are'} Severe (${sev.join(' and ')}), ${x.high} ${x.high===1?'is':'are'} High, and ${x.worsening} ${x.worsening===1?'is':'are'} worsening.${top}`});
 </script>
 
 <script>
