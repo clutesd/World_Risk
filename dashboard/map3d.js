@@ -241,7 +241,7 @@ mount(el){
  const card=el.closest('.wr-card')||document;
  const btn=a=>[...card.querySelectorAll(`[data-act="${a}"]`)];
  const setBtns=()=>{for(const b of btn('back'))b.hidden=st.mode==='world';for(const b of btn('pause'))b.hidden=st.mode!=='3d'||!st.spin||RM();for(const b of btn('resume'))b.hidden=st.mode!=='3d'||st.spin||RM();
-  for(const b of btn('tour'))b.hidden=!!st.tour;for(const b of btn('stop'))b.hidden=!st.tour;for(const b of btn('next'))b.hidden=!st.tour};
+  for(const b of btn('tour'))b.hidden=!!st.tour||!data||!tourOrder().length;for(const b of btn('stop'))b.hidden=!st.tour;for(const b of btn('next'))b.hidden=!st.tour};
  let gl=null,G=null;try{gl=cv.getContext('webgl2',{antialias:true,alpha:false});if(gl)G=glInit(gl)}catch(e){gl=null}
  const octx=ov.getContext('2d');
  let W=0,H=0,dpr=1,wideL=false,C=null,proj=null,svg=null,zoomG=null,mkSel=null,lblG=null,pts=[],data=null;
@@ -259,10 +259,10 @@ mount(el){
   pts=h.data.filter(r=>pos.has(r.id)).map(r=>{const q=pos.get(r.id),xy=proj([+q.lon,+q.lat]);return{r,q,x:xy[0],y:xy[1]}}).filter(d=>d.x>=0&&d.x<=W&&d.y>=0&&d.y<=H).sort((a,b)=>a.r.score-b.r.score);
   const rad=d=>3+d.r.score*1.6;
   if(window.WRLIVE)try{window.WRLIVE.world(zoomG,proj,data)}catch(e){}
-  mkSel=zoomG.append('g').selectAll('g').data(pts).join('g').attr('class','mk').attr('tabindex',0).attr('role','button').attr('aria-label',d=>`${d.r.name}: ${d.r.level}, ${d.r.trend}. Fly in to 3D view`);
+  mkSel=zoomG.append('g').selectAll('g').data(pts).join('g').attr('class','mk').attr('tabindex',0).attr('role','button').attr('aria-label',d=>`${d.r.name}: ${d.r.level}, ${d.r.trend}. ${data.terr.has(d.r.id)?"Explore terrain":"Review evidence"}`);
   mkSel.filter(d=>d.r.score>=3).append('circle').attr('class','pulse').attr('r',rad).style('fill',d=>LC[d.r.level]);
   mkSel.append('circle').attr('class','dot').attr('r',rad).style('fill',d=>d.r.score>=3?LC[d.r.level]:'var(--color-bg)').style('stroke',d=>d.r.score>=3?'var(--color-bg)':LC[d.r.level]).style('stroke-width',d=>d.r.score>=3?1.5:2.5);
-  mkSel.on('pointermove',(ev,d)=>showTip(stage,tip,ev,[d.r.name,`${d.r.level} · ${d.r.trend} · ${d.r.confidence} confidence`,d.r.judgement,'Select to fly in']))
+  mkSel.on('pointermove',(ev,d)=>showTip(stage,tip,ev,[d.r.name,`${d.r.level} · ${d.r.trend} · ${d.r.confidence} confidence`,d.r.judgement,data.terr.has(d.r.id)?'Select to fly in':'Select to review evidence']))
    .on('pointerleave',()=>{tip.hidden=true})
    .on('click',(ev,d)=>{stopTour();fly(d.r.id)}).on('keydown',(ev,d)=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();stopTour();fly(d.r.id)}});
   lblG=zoomG.append('g');
@@ -449,7 +449,7 @@ mount(el){
  async function leave3d(){const c0={...st.cam};fade([hud,panel,ctl,foot,vig,leg],false,350);
   await tween(1200,t=>{st.cam.pitch=c0.pitch+(88.5-c0.pitch)*t;st.cam.dist=c0.dist+(fitDist(st.scenes.get(st.id))*1.1-c0.dist)*t;st.cam.tx=c0.tx*(1-t);st.cam.ty=c0.ty*(1-t);st.rev=1-.85*t});
   svgBox.style.visibility='';await tween(450,t=>{cv.style.opacity=ov.style.opacity=1-t;svgBox.style.opacity=t});show3d(false);st.mode='zoom'}
- async function fly(id){if(st.busy){st.pending=id;return}st.pending=null;const h=data.hmap.get(id),T=data.terr.get(id),sc=scene(id);if(!h||!T||!sc)return;
+ async function fly(id){if(st.busy){st.pending=id;return}st.pending=null;const h=data.hmap.get(id),T=data.terr.get(id),sc=scene(id);if(!h)return;if(!T||!sc){pick(id);return}
   st.busy=true;tip.hidden=true;cine(true);if(gl)gpu(sc);
   if(st.mode==='3d')await leave3d();
   st.mode='zoom';setBtns();

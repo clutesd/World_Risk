@@ -89,8 +89,10 @@ def http(url,data=_A,headers=_A,timeout=60):
 	if cache and url.startswith(GH):os.makedirs(cache,exist_ok=_L);open(os.path.join(cache,url.rsplit('/',1)[1]),'wb').write(out[2])
 	return out
 class Ref:
-	def __init__(self):
+	def __init__(self, offline=False):
 		D='properties';C='coordinates';B='features';A='geometry';self.ports,self.land,self.countries=[],_A,{}
+		self.offline = offline
+		if offline:return
 		try:_,_,b=http(GH+'ne_10m_ports.geojson');self.ports=[(f[A][C][1],f[A][C][0])for f in json.loads(b)[B]]
 		except Exception as e:log('ports unavailable:',e)
 		try:
@@ -99,7 +101,10 @@ class Ref:
 				nm=f[D].get('NAME')or f[D].get('ADMIN')
 				if nm in want:self.countries[nm]=prep(shape(f[A]))
 		except Exception as e:log('land/countries unavailable:',e)
-	def port_km(self,lat,lon):return min((km(lat,lon,a,b)for(a,b)in self.ports if abs(a-lat)<1 and abs(b-lon)<1.5),default=999)
+	def port_km(self,lat,lon):
+		# Without port data we cannot establish that a ship is offshore.
+		if not self.ports and not self.offline:return 0
+		return min((km(lat,lon,a,b)for(a,b)in self.ports if abs(a-lat)<1 and abs(b-lon)<1.5),default=999)
 	def on_land(self,lat,lon):
 		if not self.land or any(inside(lat,lon,w)for w in WATERWAYS):return _E
 		return self.land.contains(self.Point(lon,lat))
@@ -302,7 +307,11 @@ def main():
 		state = {}
 	except (OSError, ValueError) as error:
 		ap.error(f'Cannot read state {state_path}: {error}')
-	BASE.update(state.get('base',{}));feeds=[];ref=Ref();ships,msgs,air,ais_err,air_err,auth,credits={},{},{},_A,_A,'',_A;dt_err,dt_n=_A,0
+	mode = 'mock' if a.mock is not None else 'live'
+	if state and state.get('mode', 'live') != mode:
+		ap.error('Use separate output directories for mock and live history')
+	state['mode'] = mode
+	BASE.update(state.get('base',{}));feeds=[];ref=Ref(offline=mode=='mock');ships,msgs,air,ais_err,air_err,auth,credits={},{},{},_A,_A,'',_A;dt_err,dt_n=_A,0
 	if a.mock is not _A:ships,msgs,air=mock_feeds(a.mock,ref);auth='mock';dt_n=sum(1 for v in ships.values()if v[_B]and inside(v[_B][-1][1],v[_B][-1][2],[59.2,22.,60.8,30.3]))
 	else:
 		key=os.environ.get('AISSTREAM_KEY','')
@@ -327,14 +336,16 @@ def main():
 			log(f"{bid}: AIS sources changed ({osig[bid]} -> {sg}); usual levels reset")
 		if sg:osig[bid]=sg
 	state['srcsig']=osig;any_ship=any(box_ok.values())
-	watch,watch_err=load_watch(state)
+	watch,watch_err=load_watch(state) if a.mock is None else (None,'Disabled for mock runs')
 	if watch:state['watch']=watch
 	tracks=update_tracks(state,ships,any_ship);dark=state.get('dark')or{};back={}
 	for mm in list(dark):
 		if mm in ships:back[mm]=dark.pop(mm)
 		elif(NOW-datetime.fromisoformat(dark[mm]['since'].replace('Z','+00:00'))).total_seconds()>86400:dark.pop(mm)
 	log(f"ships {len(ships)} (AISStream {ais_err or E}; Digitraffic {dt_err or str(dt_n)+' ships'}), aircraft boxes {len(air)} ({air_err or E}), sanctions list {watch_err or E}");mar_err,chokes,hst=_A,[],{}
-	try:chokes,hst,_=maritime(a.out)
+	try:
+		if a.mock is None:chokes,hst,_=maritime(a.out)
+		else:mar_err='Disabled for mock runs'
 	except Exception as e:mar_err=short_err(e)
 	rows,flags,boxes,cur=[],[],[],{'t':ISO,A:{},_D:{}}
 	def flag(rule,label,sev,hot,box,lat,lon,title,detail,conf=C,subject='',value=_A,base=_A,family=_A,metric=_A):
@@ -442,20 +453,32 @@ def main():
 		r=c[_I]/c[_W]
 		if r<=.6:flag(X,'Chokepoint transits down',3 if r<=.35 else 2,c[_M]or'global','pw:'+c[_O],c[_H],c[_J],f"{c[_b]}: {c[_I]} transits on {c[_S]}, against {c[_W]:g} a day over the last 30 days",'IMF PortWatch daily count from AIS, published with a lag of a few days. A sharp fall usually follows an attack, a warning or insurers pulling cover.','High',c[_O],c[_I],c[_W],A)
 	if hst and hst.get(_s)and hst.get('holding')and hst[_s]>=15 and(hst.get(_r)or 0)<=10:0
+	# PortWatch reports lag. Navigation anomalies may use the same
+	# transponders as traffic counts, so group by feed, not alert type.
+	ship_rules={X,A9,AA,z,AC,W,AE,AF,'watch_ships'}
 	by={}
 	for f in flags:
-		if f[_P]>=2 and f[T]not in(_e,):by.setdefault(f[S],set()).add(f[T])
-	for(hot,fam)in by.items():
-		if len(fam)>=2:f0=next(f for f in flags if f[S]==hot and f[_P]>=2);flag(Y,'Signals converging',3,hot,f0[D],f0[_H],f0[_J],'Several independent signals at once: '+U.join(sorted({A:'shipping',_D:'air traffic',V:'GPS interference',_K:_K}.get(x,x)for x in fam)),'Independent sensors moving together is the strongest early sign this watch produces. Check the individual flags and the news before acting.',C,'conv',len(fam),_A,Y)
+		if f[_P]<2 or f[j]==X or f[T]==_e:continue
+		source='ships' if f[j] in ship_rules else 'aircraft'
+		by.setdefault(f[S],{})[source]=f
+	for hot,sources in by.items():
+		if len(sources)<2:continue
+		f0=sources['ships']
+		flag(Y,'Signals converging',3,hot,f0[D],f0[_H],f0[_J],
+		     'Ship and aircraft alerts in the same collection run',
+		     'Check coverage and timing. These alerts may have different causes.',C,'conv',2,_A,Y)
 	old=state.get('flags',{});seen={}
 	for f in flags:
 		o=old.get(f[_O]);live=o and o.get(B)in(H,Q);f[Z]=o[Z]if live else ISO;f[I]=o[I]+1 if live else 1;f[AH],f[B]=ISO,H
 		if f[I]>=3 and f[R]==G:f[R]=C
 		seen[f[_O]]=f
-	ship_rules={X,A9,AA,z,AC,W,AE,AF,'watch_ships'}
 	for(k,o)in old.items():
 		if k in seen:continue
 		r=o.get(j);failed=r==X and mar_err or r in ship_rules and r!=X and not box_ok.get(o.get(D),_E)or air_err and r not in ship_rules and r!=Y or r==Y and(not any_ship or air_err)
+		if r in (A9,AA,z,Y) and cur[A].get(o.get(D),{}).get(_V):failed=True
+		if r in (z,W,AE,AC) and not ref.ports and not ref.offline:failed=True
+		if r=='watch_ships' and not watch:failed=True
+		if r==Y and not box_ok.get(o.get(D)):failed=True
 		if failed and o.get(B)in(H,Q):seen[k]={**o,B:Q};continue
 		if o.get(B)in(H,Q):o={**o,B:A2,h:ISO}
 		if o.get(B)==A2 and(NOW-datetime.fromisoformat(o[h].replace('Z','+00:00'))).total_seconds()<86400:seen[k]=o
@@ -472,6 +495,9 @@ def main():
 	for feed in boxes:
 		if feed[M] != A3:
 			continue
+		if mode == 'mock':
+			feed['mock'] = True
+			feed[_F] = 'Simulated · ' + feed[_F]
 		source = feed[D]
 		if source == 'watch':
 			last_success[source] = (watch or {}).get('at') or last_success.get(source)

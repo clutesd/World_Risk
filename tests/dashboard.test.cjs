@@ -102,3 +102,11 @@ test('only dated evidence available at assessment affects corroboration', () => 
   assert.equal(row.readings, 1);
   assert.equal(row.quality, 64);
 });
+
+test('a future window cannot lead the report or accept a pre-window score', () => {
+  const {calculations} = dashboard();
+  const rows = [{id: 1, kind:'risk', window_open:'2099-01-01', p3:90}];
+  assert.equal(calculations.top_risk(rows).length, 0);
+  const log = [{id:1, date:'2026-01-01', p3:90}];
+  assert.equal(calculations.score_entries(rows, log)[0].original, null);
+});
