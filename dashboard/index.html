@@ -198,6 +198,12 @@
   .wr #kpis {grid-template-columns:1fr}
   .wr #kpi-top {grid-column:auto}
 }
+ .wr-source{display:inline-block;padding:4px 10px;border-radius:6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#382609;background:#ffda89;margin-bottom:8px}
+.wr nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+.wr #top nav a{color:#a7f1e4;text-decoration:none;font-size:14px;font-weight:600;padding:5px 0}
+.wr #top nav a:hover{text-decoration:underline}
+.wr .wr-meter{display:block;width:65px;height:5px;border-radius:4px;margin:5px 0 5px auto;background:linear-gradient(to right,#19776f var(--p),#dbe7ea var(--p))}
+.wr [hidden]{display:none!important}
 </style>
 <div class="wr">
 <header id="top">
@@ -205,6 +211,7 @@
  <p class="wr-take" data-draw="take">—</p>
  <p class="wr-asof">Evidence as of <b data-draw="asof" data-source="hotspots" data-field="as_of" data-row="0">—</b> · Persian and English reporting · Geopolitics, cyber and AI.</p>
  <p class="wr-note" data-draw="trafficage" data-source="traffic_boxes"></p>
+ <nav aria-label="Dashboard sections"><a href="#map">Map</a><a href="#live">Traffic</a><a href="#hotspots">Hotspots</a><a href="#forecasts">Forecasts</a><a href="#evidence">Evidence</a><a href="#history">History</a></nav>
 </header>
 
 <section class="wr-kpis" id="kpis">
@@ -240,18 +247,18 @@
   <div class="wr-sechd"><h2>Where the risk is</h2>
    <div class="wr-mapbtns"><button type="button" class="wr-btn pri" data-act="tour">Tour the hotspots</button><button type="button" class="wr-btn" data-act="next" hidden>Next hotspot</button><button type="button" class="wr-btn" data-act="stop" hidden>Stop tour</button><button type="button" class="wr-btn" data-act="pause" hidden>Pause rotation</button><button type="button" class="wr-btn" data-act="resume" hidden>Resume rotation</button><button type="button" class="wr-btn" data-act="back" hidden>Back to world map</button></div></div>
   <div class="wr-key" style="margin-bottom:var(--cds-gap-xs)"><span><i class="Severe"></i>Severe</span><span><i class="High"></i>High</span><span><i class="Elevated"></i>Elevated</span><span><i class="Guarded"></i>Guarded</span></div>
-  <p class="wr-note" style="margin-bottom:var(--cds-gap-sm)">Select a hotspot to explore its terrain and evidence. Drag to rotate, or select a site to zoom in.</p>
-  <div class="wr-map" data-draw="map" data-source="hotspots places basemap terrain sites features activity indicators traffic traffic_flags traffic_boxes chokepoints hormuz_status" role="region" aria-label="Map of hotspots with a 3D view of each area"></div>
+  <p class="wr-note" style="margin-bottom:var(--cds-gap-sm)">Select a hotspot to review the evidence or explore 3D terrain where available.</p>
+  <div class="wr-map" data-draw="map" data-source="hotspots places basemap terrain sites features activity indicators traffic traffic_flags traffic_boxes chokepoints hormuz_status" role="region" aria-label="Map of hotspots and available terrain views"></div>
   <p class="wr-note" style="margin-top:var(--cds-gap-sm)">Global, not on the map: <span data-draw="globalhot">—</span></p>
  </div>
 </section>
 
 <section class="wr-sec" id="live">
  <div class="wr-sechd"><h2>Live traffic watch</h2><span class="wr-note" data-draw="livestat" data-source="traffic_boxes traffic_flags">—</span></div>
- <p class="wr-lede">Ships (AIS) and aircraft (ADS-B) in the main hotspot areas, collected every hour and compared with their usual level for the area and time of day. Ships stopping, going dark or clustering over cables, airspace emptying, GPS jamming and military flights often show up here hours before an announcement. Ships come from AISStream.io across all watch areas and from Finland's Digitraffic coastal network for the Gulf of Finland, and are matched against the OpenSanctions list of sanctioned vessels. Each flag is a lead to check, not a confirmed event.</p>
+ <p class="wr-lede">Ship and aircraft reports are compared with typical traffic for each area and hour. Gaps can reflect reception problems. Check feed coverage before interpreting a change.</p>
  <div class="wr-feeds" data-draw="feedrows" data-source="traffic_boxes"></div>
  <h3 class="wr-sub">Shipping flows, from public data</h3>
- <p class="wr-lede">Daily vessel transits through five chokepoints (IMF PortWatch, counted from AIS) and an AIS snapshot of the Gulf, via the free straits.live data mirror. Refreshed every hour; the transit counts themselves are published weekly and run a few days behind.</p>
+ <p class="wr-lede">Daily vessel transits through five chokepoints (IMF PortWatch, counted from AIS) and an AIS snapshot of the Gulf, via the free straits.live data mirror. Published counts can lag by several days. Check the observation date before comparing them with traffic reports.</p>
  <div class="wr-kpis" style="margin-top:0">
   <div class="wr-card" id="fl-kpi-tr" data-embeddable><h3>Hormuz transits, latest day</h3><div class="wr-big dash-skeleton" data-draw="fl_tr" data-source="hormuz_status">—</div><p class="wr-note" data-draw="fl_trn" data-source="hormuz_status">—</p></div>
   <div class="wr-card" id="fl-kpi-hold" data-embeddable><h3>Ships holding position in the Gulf</h3><div class="wr-big dash-skeleton" data-draw="fl_hold" data-source="hormuz_status">—</div><p class="wr-note" data-draw="fl_holdn" data-source="hormuz_status">—</p></div>
@@ -304,7 +311,7 @@
 
 <section class="wr-sec" id="forecasts">
  <div class="wr-sechd"><h2>Forecasts</h2></div>
- <p class="wr-lede">Probability that each event happens between <span data-draw="fcopen" data-source="forecasts" data-field="window_open" data-row="0">—</span> and <span data-draw="fc3" data-source="forecasts" data-field="closes_3m" data-row="0">—</span> (3 months), and by <span data-draw="fc12" data-source="forecasts" data-field="closes_12m" data-row="0">—</span> (12 months). The windows are fixed, so every forecast can be scored, and each question has a written rule for what counts. Prediction-market prices are shown for comparison where a matching market exists.</p>
+ <p class="wr-lede">Each forecast has a fixed start date. The table shows the deadline for each probability. A resolved outcome applies only to the horizon shown.</p>
  <div class="wr-grid2">
   <div class="wr-card" id="fc-chart-card" data-embeddable>
    <h3>3-month and 12-month probability</h3>
@@ -376,6 +383,7 @@ function pct(input) {
 }
 function isOpen(f, result, deadline) {
   if (f[result]!=null && f[result]!=='') return false;
+  if (f.window_open && !(Date.parse(f.window_open)<=Date.now())) return false;
   if (!f[deadline]) return true;
   return Date.parse(f[deadline]+'T23:59:59.999Z') >= Date.now();
 }
@@ -426,7 +434,8 @@ dash.calc('score_entries', {inputs:['forecasts','forecast_log'], title:'Forecast
     const logged = Date.parse(first?.date);
     const cutoff = [f[deadline], result==='outcome_3m' ? f.resolved_3m_on : f.resolved_on]
       .filter(Boolean).map(date=>Date.parse(date.length===10 ? date+'T23:59:59.999Z' : date));
-    const valid = value!==null && Number.isFinite(logged) && cutoff.every(end=>logged<=end);
+    const valid = value!==null && Number.isFinite(logged) &&
+      (!f.window_open || logged>=Date.parse(f.window_open)) && cutoff.every(end=>logged<=end);
     const outcome = [0,1,'0','1'].includes(f[result]) ? Number(f[result]) : null;
     return {id:f.id, question:f.question, horizon, closes:f[deadline], outcome,
       logged:first?.date || null, original:valid ? value : null,
@@ -474,7 +483,7 @@ txt('kqual',()=>row0('evidence_overall','quality'));txt('kstale',()=>row0('evide
 txt('accdays',()=>row0('accuracy','logged_days'));
 const dlong=v=>v?d3.utcFormat('%-d %B %Y')(new Date(v+'T00:00:00Z')):null;
 txt('nextclose',()=>dlong(row0('scoring_next','date')));txt('daysleft',()=>row0('scoring_next','days'));
-txt('fcopen',()=>dlong(row0('forecasts','window_open')));txt('fc3',()=>dlong(row0('forecasts','closes_3m')));txt('fc12',()=>dlong(row0('forecasts','closes_12m')));
+
 txt('ktopp',()=>{const d=dash.data('top_risk');return d.status==='ok'&&d.data[0]?window.WR.pct(d.data[0].p3):null});
 txt('ktopq',()=>{const d=dash.data('top_risk');return d.status==='ok'&&d.data[0]?d.data[0].question:null});
 dash.draw('take',el=>{const c=dash.data('level_counts'),i=dash.data('risk_index'),t=dash.data('top_risk'),h=dash.data('hotspots');
@@ -545,7 +554,7 @@ dash.draw('matrix',el=>{const d=dash.data('forecasts');el.replaceChildren();
  if(W>=460){const lg=svg.append('g'),placed=[];
   for(const p of pts.filter(p=>p.r.p12>=30||p.r.impact>=5).sort((a,b)=>b.r.impact*100+b.r.p12-(a.r.impact*100+a.r.p12))){
    const cx=x(p.r.p12),cy=y(p.r.impact)-p.j;let ok=false;
-   for(const [anc,dx] of [['start',10],['end',-10]]){const t=lg.append('text').attr('x',cx+dx).attr('y',cy).attr('dy','0.35em').attr('text-anchor',anc).text(p.r.short);
+   for(const [anc,dx] of [['start',10],['end',-10]]){const t=lg.append('text').attr('x',cx+dx).attr('y',cy).attr('dy','0.35em').attr('text-anchor',anc).text(p.r.short||p.r.question);
     const b=t.node().getBBox();const box={x0:b.x-2,x1:b.x+b.width+2,y0:b.y-1,y1:b.y+b.height+1};
     const inside=box.x0>=M.l&&box.x1<=W-M.r&&box.y0>=0&&box.y1<=H-M.b;
     const hit=placed.some(q=>box.x0<q.x1&&box.x1>q.x0&&box.y0<q.y1&&box.y1>q.y0)||pts.some(o=>o!==p&&Math.abs(x(o.r.p12)-Math.max(box.x0,Math.min(box.x1,x(o.r.p12))))<7&&Math.abs(y(o.r.impact)-o.j-Math.max(box.y0,Math.min(box.y1,y(o.r.impact)-o.j)))<7);
@@ -556,9 +565,17 @@ dash.draw('fctable',tb=>{const d=dash.data('forecasts');tb.replaceChildren();
  if(d.status==='error'){const td=tb.insertRow().insertCell();td.colSpan=6;td.textContent='The forecast data failed to load.';return}if(d.status!=='ok')return;
  const mg=dash.data('market_gap'),MG=new Map(mg.status==='ok'?mg.data.map(g=>[g.id,g]):[]);
  for(const r of d.data.slice().sort((a,b)=>b.p12-a.p12)){const tr=tb.insertRow();tr.dataset.key=r.id;
-  const q=tr.insertCell();q.className='j';const b=document.createElement('b');b.textContent=r.question;q.append(b);const k=document.createElement('div');k.className='wr-note';const st=[['3 mo','outcome_3m','resolved_3m_on'],['12 mo','outcome','resolved_on']].filter(h=>r[h[1]]===0||r[h[1]]===1).map(h=>`${h[0]}: resolved ${r[h[1]]?'Yes':'No'}${r[h[2]]?' on '+d3.utcFormat('%-d %b %Y')(new Date(r[h[2]]+'T00:00:00Z')):''}`);k.textContent=(r.kind==='risk'?'Harmful event':'De-escalation')+' · '+(st.length?st.join(' · '):'Open');q.append(k);
+  const q=tr.insertCell();q.className='j';const b=document.createElement('b');b.textContent=r.question;q.append(b);const k=document.createElement('div');k.className='wr-note';const st=[['3 mo','outcome_3m','resolved_3m_on'],['12 mo','outcome','resolved_on']].filter(h=>[0,1,'0','1'].includes(r[h[1]])).map(h=>`${h[0]}: resolved ${Number(r[h[1]])?'Yes':'No'}${r[h[2]]?' on '+d3.utcFormat('%-d %b %Y')(new Date(r[h[2]]+'T00:00:00Z')):''}`);k.textContent=(r.window_open?'From '+dlong(r.window_open)+' · ':'')+(r.kind==='risk'?'Harmful event':'De-escalation')+' · '+(st.length?st.join(' · '):'Open');q.append(k);
   if(r.resolution){const dt=document.createElement('details');dt.className='wr-res';const sm=document.createElement('summary');sm.textContent='How it resolves';const p1=document.createElement('p');p1.textContent=r.resolution;dt.append(sm,p1);if(r.resolves_with){const p2=document.createElement('p');p2.className='wr-note';p2.textContent='Decided by: '+r.resolves_with;dt.append(p2)}q.append(dt)}
-  for(const f of ['p3','p12']){const c=tr.insertCell();c.className='n';c.textContent=window.WR.pct(r[f]);const pv=r['prev_'+f];if(pv!=null&&pv!==r[f]){const s=document.createElement('div');s.className='wr-note';s.textContent=(r[f]>pv?'▲ ':'▼ ')+Math.abs(r[f]-pv)+' pts';c.append(s)}}
+  for(const f of ['p3','p12']){const c=tr.insertCell();c.className='n';c.textContent=window.WR.pct(r[f]); 
+   const value=probability(r[f]);
+   if(value!==null){
+    const bar=document.createElement('span');bar.className='wr-meter';
+    bar.style.setProperty('--p',value+'%');c.append(bar);
+   }
+   const end=r[f==='p3'?'closes_3m':'closes_12m'];
+   if(end){const date=document.createElement('div');date.className='wr-note';date.textContent=dlong(end);c.append(date)}
+   const pv=r['prev_'+f];if(value!==null&&probability(pv)!==null&&+pv!==value){const s=document.createElement('div');s.className='wr-note';s.textContent=(value>+pv?'▲ ':'▼ ')+Math.abs(r[f]-pv)+' pts';c.append(s)}}
   const m=tr.insertCell();m.className='j';if(r.market){if(/^https?:\/\//.test(r.market_url||'')){const a=document.createElement('a');a.href=r.market_url;a.target='_blank';a.rel='noopener';a.textContent=r.market;m.append(a)}else m.textContent=r.market}else{m.textContent='No matching market';m.style.color='var(--color-fg-muted)'}
   const gc=tr.insertCell();gc.className='n';const g=MG.get(r.id)||{};const parts=[['3 mo',g.gap3],['12 mo',g.gap12]].filter(p=>p[1]!=null);
   if(parts.length){for(const [lab,v] of parts){const s=document.createElement('div');s.textContent=`${v>0?'+':''}${v} pts`;if(Math.abs(v)>=10)s.style.fontWeight='600';const l=document.createElement('span');l.className='wr-note';l.textContent=' '+lab;s.append(l);gc.append(s)}}

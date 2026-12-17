@@ -14,9 +14,19 @@ COLLECTOR = Path(__file__).resolve().parents[1] / "collector" / "collector.py"
 class HistoryTest(unittest.TestCase):
     def collect(self, directory, *args):
         argv = [str(COLLECTOR), "--mock", "1", "--out", str(directory), *args]
-        with patch.object(sys, "argv", argv), patch("urllib.request.urlopen", side_effect=OSError("offline")):
+        with patch.object(sys, "argv", argv), patch("urllib.request.urlopen", side_effect=OSError("offline")) as network:
             with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
                 runpy.run_path(str(COLLECTOR), run_name="__main__")
+
+            network.assert_not_called()
+
+    def test_mock_cannot_overwrite_live_history(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "traffic_state.json"
+            path.write_text('{"n":42}')
+            with self.assertRaises(SystemExit):
+                self.collect(directory)
+            self.assertEqual(json.loads(path.read_text()), {"n":42})
 
     def test_history_survives_repeated_runs_and_invalid_json(self):
         with tempfile.TemporaryDirectory() as directory:

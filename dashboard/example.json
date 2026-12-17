@@ -1,0 +1,980 @@
+{
+  "hotspots": [
+    {
+      "id": "hormuz",
+      "level": "High",
+      "weight": 2,
+      "score": 3,
+      "trend": "Steady",
+      "as_of": "2026-12-16",
+      "name": "Strait of Hormuz",
+      "short": "Strait of Hormuz",
+      "domain": "Geopolitics & conflict",
+      "confidence": "Medium",
+      "judgement": "Delays remain elevated."
+    },
+    {
+      "id": "b",
+      "level": "Severe",
+      "weight": 1,
+      "score": 4,
+      "trend": "Worsening",
+      "as_of": "2026-12-16",
+      "name": "Red Sea",
+      "short": "Red Sea",
+      "domain": "Geopolitics & conflict",
+      "confidence": "Medium",
+      "judgement": "Traffic has fallen below the seasonal range."
+    },
+    {
+      "score": 3,
+      "id": "spot0",
+      "level": "High",
+      "weight": 2,
+      "trend": "Easing",
+      "name": "Taiwan Strait",
+      "short": "Taiwan Strait",
+      "as_of": "2026-12-16",
+      "domain": "Geopolitics & conflict",
+      "confidence": "Medium",
+      "judgement": "Regional tensions have eased."
+    },
+    {
+      "score": 2,
+      "id": "spot1",
+      "level": "Elevated",
+      "weight": 2,
+      "trend": "Steady",
+      "name": "Black Sea",
+      "short": "Black Sea",
+      "as_of": "2026-12-16",
+      "domain": "Geopolitics & conflict",
+      "confidence": "Medium",
+      "judgement": "Trade volumes are stable."
+    },
+    {
+      "score": 2,
+      "id": "spot2",
+      "level": "Elevated",
+      "weight": 2,
+      "trend": "Steady",
+      "name": "Global networks",
+      "short": "Global networks",
+      "as_of": "2026-12-16",
+      "domain": "Cyber & AI",
+      "confidence": "Medium",
+      "judgement": "No change in reported interruptions."
+    }
+  ],
+  "indicators": [
+    {
+      "hotspot": "hormuz",
+      "source": "Sample series",
+      "indicator": "Strait of Hormuz",
+      "lang": "EN",
+      "date": "2026-12-16",
+      "reading": "Delays remain elevated.",
+      "grade": "A",
+      "corroborated": true,
+      "trend": "Steady",
+      "slant": "Illustrative"
+    },
+    {
+      "hotspot": "b",
+      "source": "Sample series",
+      "indicator": "Red Sea",
+      "lang": "EN",
+      "date": "2026-12-16",
+      "reading": "Traffic has fallen below the seasonal range.",
+      "grade": "B",
+      "corroborated": false,
+      "trend": "Worsening",
+      "slant": "Illustrative"
+    },
+    {
+      "hotspot": "spot0",
+      "source": "Sample series",
+      "indicator": "Taiwan Strait",
+      "lang": "EN",
+      "date": "2026-12-16",
+      "reading": "Regional tensions have eased.",
+      "grade": "B",
+      "corroborated": true,
+      "trend": "Easing",
+      "slant": "Illustrative"
+    },
+    {
+      "hotspot": "spot1",
+      "source": "Sample series",
+      "indicator": "Black Sea",
+      "lang": "EN",
+      "date": "2026-12-16",
+      "reading": "Trade volumes are stable.",
+      "grade": "B",
+      "corroborated": false,
+      "trend": "Steady",
+      "slant": "Illustrative"
+    },
+    {
+      "hotspot": "spot2",
+      "source": "Sample series",
+      "indicator": "Global networks",
+      "lang": "EN",
+      "date": "2026-12-16",
+      "reading": "No change in reported interruptions.",
+      "grade": "B",
+      "corroborated": true,
+      "trend": "Steady",
+      "slant": "Illustrative"
+    }
+  ],
+  "forecasts": [
+    {
+      "id": 0,
+      "question": "Shipping delays increase",
+      "kind": "risk",
+      "impact": 5,
+      "p3": 90,
+      "p12": 95,
+      "outcome_3m": 1,
+      "closes_3m": "2026-12-10",
+      "closes_12m": "2027-09-10",
+      "short": "Shipping delays increase",
+      "window_open": "2026-09-10",
+      "basis": "Example estimate",
+      "outcome": 1,
+      "resolved_on": "2026-12-10",
+      "resolved_3m_on": "2026-12-10",
+      "resolution": "The weekly median wait at the example port exceeds 48 hours.",
+      "resolves_with": "Illustrative scenario records"
+    },
+    {
+      "id": 1,
+      "question": "Freight costs rise",
+      "kind": "risk",
+      "impact": 4,
+      "p3": 55,
+      "p12": 65,
+      "outcome_3m": 0,
+      "closes_3m": "2026-12-14",
+      "closes_12m": "2027-09-14",
+      "short": "Freight costs rise",
+      "window_open": "2026-09-14",
+      "basis": "Example estimate",
+      "resolution": "The example freight index closes above 120 for five consecutive sessions.",
+      "resolves_with": "Illustrative scenario records"
+    },
+    {
+      "id": 2,
+      "question": "Traffic drops by 20%",
+      "kind": "risk",
+      "impact": 5,
+      "p3": 35,
+      "p12": 65,
+      "outcome_3m": null,
+      "closes_3m": "2027-03-01",
+      "closes_12m": "2027-12-01",
+      "short": "Traffic drops by 20%",
+      "window_open": "2026-12-01",
+      "basis": "Example estimate",
+      "resolution": "The seven-day average falls below 80 transits per day against a baseline of 100.",
+      "resolves_with": "Illustrative scenario records"
+    },
+    {
+      "id": 3,
+      "question": "Two ports close",
+      "kind": "risk",
+      "impact": 4,
+      "p3": 20,
+      "p12": 65,
+      "outcome_3m": null,
+      "closes_3m": "2027-02-01",
+      "closes_12m": "2027-11-01",
+      "short": "Two ports close",
+      "window_open": "2026-11-01",
+      "basis": "Example estimate",
+      "resolution": "Two monitored ports suspend commercial traffic for at least 24 hours each.",
+      "resolves_with": "Illustrative scenario records"
+    }
+  ],
+  "forecast_log": [
+    {
+      "id": 0,
+      "date": "2026-09-10",
+      "p3": 60,
+      "p12": 80
+    },
+    {
+      "id": 0,
+      "date": "2026-10-01",
+      "p3": 90,
+      "p12": 95
+    },
+    {
+      "id": 2,
+      "date": "2026-12-01",
+      "p3": 35,
+      "p12": 65
+    },
+    {
+      "id": 3,
+      "date": "2026-11-01",
+      "p3": 20,
+      "p12": 65
+    }
+  ],
+  "traffic_flags": [],
+  "places": [
+    {
+      "lon": 56,
+      "lat": 26,
+      "id": "hormuz",
+      "label": "Strait of Hormuz"
+    },
+    {
+      "lon": 43,
+      "lat": 13,
+      "id": "b",
+      "label": "Red Sea"
+    },
+    {
+      "lon": 120,
+      "lat": 24,
+      "id": "spot0",
+      "label": "Taiwan Strait"
+    },
+    {
+      "lon": 33,
+      "lat": 44,
+      "id": "spot1",
+      "label": "Black Sea"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-05",
+      "index": 43,
+      "severe": 1,
+      "high": 2
+    },
+    {
+      "date": "2026-12-06",
+      "index": 48,
+      "severe": 1,
+      "high": 2
+    },
+    {
+      "date": "2026-12-07",
+      "index": 54,
+      "severe": 1,
+      "high": 2
+    },
+    {
+      "date": "2026-12-08",
+      "index": 47,
+      "severe": 1,
+      "high": 2
+    },
+    {
+      "date": "2026-12-09",
+      "index": 55,
+      "severe": 1,
+      "high": 2
+    },
+    {
+      "date": "2026-12-10",
+      "index": 58,
+      "severe": 1,
+      "high": 2
+    },
+    {
+      "date": "2026-12-11",
+      "index": 62,
+      "severe": 1,
+      "high": 2
+    },
+    {
+      "date": "2026-12-12",
+      "index": 65,
+      "severe": 1,
+      "high": 2
+    },
+    {
+      "date": "2026-12-13",
+      "index": 61,
+      "severe": 1,
+      "high": 2
+    },
+    {
+      "date": "2026-12-14",
+      "index": 63,
+      "severe": 1,
+      "high": 2
+    },
+    {
+      "date": "2026-12-15",
+      "index": 58,
+      "severe": 1,
+      "high": 2
+    },
+    {
+      "date": "2026-12-16",
+      "index": 53,
+      "severe": 1,
+      "high": 2
+    }
+  ],
+  "traffic_boxes": [
+    {
+      "kind": "feed",
+      "name": "Sample shipping feed",
+      "box": "portwatch",
+      "status": "ok",
+      "at": "2026-12-16T14:28:00Z",
+      "extra": "Archived snapshot"
+    },
+    {
+      "kind": "feed",
+      "box": "ais",
+      "name": "Vessel positions",
+      "status": "waiting",
+      "extra": "No positions in this example"
+    }
+  ],
+  "hormuz_status": [
+    {
+      "transits": 12,
+      "throughput_pct": 14,
+      "precrisis": 85,
+      "transits_date": "2026-12-13",
+      "tankers": 5,
+      "cargo": 7,
+      "ma7": 12,
+      "holding": 34,
+      "as_of": "2026-12-16T14:28:00Z",
+      "brent": 83.5,
+      "wti": 78,
+      "crisis_pressure": 64,
+      "crisis_band": "sample",
+      "escalation": 41,
+      "escalation_band": "sample"
+    }
+  ],
+  "hormuz_transits": [
+    {
+      "date": "2026-10-15",
+      "tanker": 5,
+      "cargo": 7,
+      "total": 12
+    },
+    {
+      "date": "2026-10-16",
+      "tanker": 8,
+      "cargo": 7,
+      "total": 15
+    },
+    {
+      "date": "2026-10-17",
+      "tanker": 9,
+      "cargo": 7,
+      "total": 16
+    },
+    {
+      "date": "2026-10-18",
+      "tanker": 6,
+      "cargo": 7,
+      "total": 13
+    },
+    {
+      "date": "2026-10-19",
+      "tanker": 2,
+      "cargo": 7,
+      "total": 9
+    },
+    {
+      "date": "2026-10-20",
+      "tanker": 1,
+      "cargo": 7,
+      "total": 8
+    },
+    {
+      "date": "2026-10-21",
+      "tanker": 4,
+      "cargo": 7,
+      "total": 11
+    },
+    {
+      "date": "2026-10-22",
+      "tanker": 8,
+      "cargo": 7,
+      "total": 15
+    },
+    {
+      "date": "2026-10-23",
+      "tanker": 9,
+      "cargo": 7,
+      "total": 16
+    },
+    {
+      "date": "2026-10-24",
+      "tanker": 7,
+      "cargo": 7,
+      "total": 14
+    },
+    {
+      "date": "2026-10-25",
+      "tanker": 3,
+      "cargo": 7,
+      "total": 10
+    },
+    {
+      "date": "2026-10-26",
+      "tanker": 1,
+      "cargo": 7,
+      "total": 8
+    },
+    {
+      "date": "2026-10-27",
+      "tanker": 3,
+      "cargo": 7,
+      "total": 10
+    },
+    {
+      "date": "2026-10-28",
+      "tanker": 7,
+      "cargo": 7,
+      "total": 14
+    },
+    {
+      "date": "2026-10-29",
+      "tanker": 9,
+      "cargo": 7,
+      "total": 16
+    },
+    {
+      "date": "2026-10-30",
+      "tanker": 8,
+      "cargo": 7,
+      "total": 15
+    },
+    {
+      "date": "2026-10-31",
+      "tanker": 4,
+      "cargo": 7,
+      "total": 11
+    },
+    {
+      "date": "2026-11-01",
+      "tanker": 1,
+      "cargo": 7,
+      "total": 8
+    },
+    {
+      "date": "2026-11-02",
+      "tanker": 2,
+      "cargo": 7,
+      "total": 9
+    },
+    {
+      "date": "2026-11-03",
+      "tanker": 6,
+      "cargo": 7,
+      "total": 13
+    },
+    {
+      "date": "2026-11-04",
+      "tanker": 9,
+      "cargo": 7,
+      "total": 16
+    },
+    {
+      "date": "2026-11-05",
+      "tanker": 8,
+      "cargo": 7,
+      "total": 15
+    },
+    {
+      "date": "2026-11-06",
+      "tanker": 5,
+      "cargo": 7,
+      "total": 12
+    },
+    {
+      "date": "2026-11-07",
+      "tanker": 2,
+      "cargo": 7,
+      "total": 9
+    },
+    {
+      "date": "2026-11-08",
+      "tanker": 1,
+      "cargo": 7,
+      "total": 8
+    },
+    {
+      "date": "2026-11-09",
+      "tanker": 4,
+      "cargo": 7,
+      "total": 11
+    },
+    {
+      "date": "2026-11-10",
+      "tanker": 8,
+      "cargo": 7,
+      "total": 15
+    },
+    {
+      "date": "2026-11-11",
+      "tanker": 9,
+      "cargo": 7,
+      "total": 16
+    },
+    {
+      "date": "2026-11-12",
+      "tanker": 6,
+      "cargo": 7,
+      "total": 13
+    },
+    {
+      "date": "2026-11-13",
+      "tanker": 2,
+      "cargo": 7,
+      "total": 9
+    },
+    {
+      "date": "2026-11-14",
+      "tanker": 1,
+      "cargo": 7,
+      "total": 8
+    },
+    {
+      "date": "2026-11-15",
+      "tanker": 3,
+      "cargo": 7,
+      "total": 10
+    },
+    {
+      "date": "2026-11-16",
+      "tanker": 7,
+      "cargo": 7,
+      "total": 14
+    },
+    {
+      "date": "2026-11-17",
+      "tanker": 9,
+      "cargo": 7,
+      "total": 16
+    },
+    {
+      "date": "2026-11-18",
+      "tanker": 7,
+      "cargo": 7,
+      "total": 14
+    },
+    {
+      "date": "2026-11-19",
+      "tanker": 3,
+      "cargo": 7,
+      "total": 10
+    },
+    {
+      "date": "2026-11-20",
+      "tanker": 1,
+      "cargo": 7,
+      "total": 8
+    },
+    {
+      "date": "2026-11-21",
+      "tanker": 2,
+      "cargo": 7,
+      "total": 9
+    },
+    {
+      "date": "2026-11-22",
+      "tanker": 6,
+      "cargo": 7,
+      "total": 13
+    },
+    {
+      "date": "2026-11-23",
+      "tanker": 9,
+      "cargo": 7,
+      "total": 16
+    },
+    {
+      "date": "2026-11-24",
+      "tanker": 8,
+      "cargo": 7,
+      "total": 15
+    },
+    {
+      "date": "2026-11-25",
+      "tanker": 4,
+      "cargo": 7,
+      "total": 11
+    },
+    {
+      "date": "2026-11-26",
+      "tanker": 1,
+      "cargo": 7,
+      "total": 8
+    },
+    {
+      "date": "2026-11-27",
+      "tanker": 2,
+      "cargo": 7,
+      "total": 9
+    },
+    {
+      "date": "2026-11-28",
+      "tanker": 5,
+      "cargo": 7,
+      "total": 12
+    },
+    {
+      "date": "2026-11-29",
+      "tanker": 8,
+      "cargo": 7,
+      "total": 15
+    },
+    {
+      "date": "2026-11-30",
+      "tanker": 9,
+      "cargo": 7,
+      "total": 16
+    },
+    {
+      "date": "2026-12-01",
+      "tanker": 5,
+      "cargo": 7,
+      "total": 12
+    },
+    {
+      "date": "2026-12-02",
+      "tanker": 2,
+      "cargo": 7,
+      "total": 9
+    },
+    {
+      "date": "2026-12-03",
+      "tanker": 1,
+      "cargo": 7,
+      "total": 8
+    },
+    {
+      "date": "2026-12-04",
+      "tanker": 4,
+      "cargo": 7,
+      "total": 11
+    },
+    {
+      "date": "2026-12-05",
+      "tanker": 8,
+      "cargo": 7,
+      "total": 15
+    },
+    {
+      "date": "2026-12-06",
+      "tanker": 9,
+      "cargo": 7,
+      "total": 16
+    },
+    {
+      "date": "2026-12-07",
+      "tanker": 7,
+      "cargo": 7,
+      "total": 14
+    },
+    {
+      "date": "2026-12-08",
+      "tanker": 3,
+      "cargo": 7,
+      "total": 10
+    },
+    {
+      "date": "2026-12-09",
+      "tanker": 1,
+      "cargo": 7,
+      "total": 8
+    },
+    {
+      "date": "2026-12-10",
+      "tanker": 3,
+      "cargo": 7,
+      "total": 10
+    },
+    {
+      "date": "2026-12-11",
+      "tanker": 7,
+      "cargo": 7,
+      "total": 14
+    },
+    {
+      "date": "2026-12-12",
+      "tanker": 9,
+      "cargo": 7,
+      "total": 16
+    },
+    {
+      "date": "2026-12-13",
+      "tanker": 8,
+      "cargo": 7,
+      "total": 15
+    }
+  ],
+  "oil_daily": [
+    {
+      "date": "2026-10-15",
+      "brent": 83
+    },
+    {
+      "date": "2026-10-16",
+      "brent": 83.19866933079506
+    },
+    {
+      "date": "2026-10-17",
+      "brent": 83.38941834230864
+    },
+    {
+      "date": "2026-10-18",
+      "brent": 83.56464247339504
+    },
+    {
+      "date": "2026-10-19",
+      "brent": 83.71735609089953
+    },
+    {
+      "date": "2026-10-20",
+      "brent": 83.8414709848079
+    },
+    {
+      "date": "2026-10-21",
+      "brent": 83.93203908596723
+    },
+    {
+      "date": "2026-10-22",
+      "brent": 83.98544972998846
+    },
+    {
+      "date": "2026-10-23",
+      "brent": 83.99957360304151
+    },
+    {
+      "date": "2026-10-24",
+      "brent": 83.9738476308782
+    },
+    {
+      "date": "2026-10-25",
+      "brent": 83.90929742682569
+    },
+    {
+      "date": "2026-10-26",
+      "brent": 83.80849640381959
+    },
+    {
+      "date": "2026-10-27",
+      "brent": 83.67546318055115
+    },
+    {
+      "date": "2026-10-28",
+      "brent": 83.51550137182146
+    },
+    {
+      "date": "2026-10-29",
+      "brent": 83.33498815015591
+    },
+    {
+      "date": "2026-10-30",
+      "brent": 83.14112000805987
+    },
+    {
+      "date": "2026-10-31",
+      "brent": 82.94162585657241
+    },
+    {
+      "date": "2026-11-01",
+      "brent": 82.74445889797317
+    },
+    {
+      "date": "2026-11-02",
+      "brent": 82.55747955670515
+    },
+    {
+      "date": "2026-11-03",
+      "brent": 82.38814210905728
+    },
+    {
+      "date": "2026-11-04",
+      "brent": 82.24319750469208
+    },
+    {
+      "date": "2026-11-05",
+      "brent": 82.12842422758641
+    },
+    {
+      "date": "2026-11-06",
+      "brent": 82.04839792611048
+    },
+    {
+      "date": "2026-11-07",
+      "brent": 82.00630899636654
+    },
+    {
+      "date": "2026-11-08",
+      "brent": 82.00383539116416
+    },
+    {
+      "date": "2026-11-09",
+      "brent": 82.04107572533687
+    },
+    {
+      "date": "2026-11-10",
+      "brent": 82.11654534427984
+    },
+    {
+      "date": "2026-11-11",
+      "brent": 82.22723551244401
+    },
+    {
+      "date": "2026-11-12",
+      "brent": 82.36873336212768
+    },
+    {
+      "date": "2026-11-13",
+      "brent": 82.53539782058624
+    },
+    {
+      "date": "2026-11-14",
+      "brent": 82.72058450180107
+    },
+    {
+      "date": "2026-11-15",
+      "brent": 82.91691059718251
+    },
+    {
+      "date": "2026-11-16",
+      "brent": 83.1165492048505
+    },
+    {
+      "date": "2026-11-17",
+      "brent": 83.31154136351338
+    },
+    {
+      "date": "2026-11-18",
+      "brent": 83.49411335113861
+    },
+    {
+      "date": "2026-11-19",
+      "brent": 83.65698659871879
+    },
+    {
+      "date": "2026-11-20",
+      "brent": 83.79366786384915
+    },
+    {
+      "date": "2026-11-21",
+      "brent": 83.89870809581163
+    },
+    {
+      "date": "2026-11-22",
+      "brent": 83.96791967203148
+    },
+    {
+      "date": "2026-11-23",
+      "brent": 83.9985433453746
+    },
+    {
+      "date": "2026-11-24",
+      "brent": 83.98935824662338
+    },
+    {
+      "date": "2026-11-25",
+      "brent": 83.94073055667977
+    },
+    {
+      "date": "2026-11-26",
+      "brent": 83.85459890808828
+    },
+    {
+      "date": "2026-11-27",
+      "brent": 83.73439709787411
+    },
+    {
+      "date": "2026-11-28",
+      "brent": 83.58491719289177
+    },
+    {
+      "date": "2026-11-29",
+      "brent": 83.41211848524176
+    },
+    {
+      "date": "2026-11-30",
+      "brent": 83.22288991410025
+    },
+    {
+      "date": "2026-12-01",
+      "brent": 83.02477542545336
+    },
+    {
+      "date": "2026-12-02",
+      "brent": 82.82567321877703
+    },
+    {
+      "date": "2026-12-03",
+      "brent": 82.63352087074807
+    },
+    {
+      "date": "2026-12-04",
+      "brent": 82.45597888911063
+    },
+    {
+      "date": "2026-12-05",
+      "brent": 82.30012531240646
+    },
+    {
+      "date": "2026-12-06",
+      "brent": 82.17217353091435
+    },
+    {
+      "date": "2026-12-07",
+      "brent": 82.07722457838719
+    },
+    {
+      "date": "2026-12-08",
+      "brent": 82.01906376993351
+    },
+    {
+      "date": "2026-12-09",
+      "brent": 82.0000097934493
+    },
+    {
+      "date": "2026-12-10",
+      "brent": 82.02082227084868
+    },
+    {
+      "date": "2026-12-11",
+      "brent": 82.08067147433532
+    },
+    {
+      "date": "2026-12-12",
+      "brent": 82.17717140503129
+    },
+    {
+      "date": "2026-12-13",
+      "brent": 82.30647491522288
+    }
+  ],
+  "chokepoints": [
+    {
+      "key": "hormuz",
+      "label": "Strait of Hormuz",
+      "now": 12,
+      "date": "2026-12-13",
+      "precrisis": 85,
+      "pct_pre": 14,
+      "usual30": 12,
+      "pct_30": 100,
+      "delta_day": 0
+    }
+  ]
+}
